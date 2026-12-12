@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="system">
+<html lang="en" data-stage="building">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,29 +10,32 @@
       name="description"
       content="DeployBar is a free, open-source macOS deployment monitor for Vercel, Railway, Netlify, Cloudflare, Heroku, GitHub, GitLab, and more in your menu bar."
     >
-    <meta name="theme-color" content="#f5f7f0">
+    <meta name="theme-color" content="#175677">
     <title>macOS Deployment Monitor for Your Menu Bar | DeployBar</title>
     <link rel="canonical" href="https://deploy.bar/">
     <link rel="sitemap" type="application/xml" href="https://deploy.bar/sitemap.xml">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="DeployBar">
     <meta property="og:locale" content="en_US">
-    <meta property="og:title" content="macOS Deployment Monitor for Your Menu Bar | DeployBar">
+    <meta property="og:title" content="DeployBar — Push your code. Close the tabs.">
     <meta property="og:description" content="Monitor deployments across Vercel, Railway, Netlify, Cloudflare, Heroku, GitHub, GitLab, and more from one native macOS menu bar app.">
     <meta property="og:url" content="https://deploy.bar/">
-    <meta property="og:image" content="https://deploy.bar/assets/deploybar-index-first-screen.png">
-    <meta property="og:image:width" content="1440">
-    <meta property="og:image:height" content="1000">
+    <meta property="og:image" content="https://deploy.bar/assets/deploybar-share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="DeployBar monitoring cloud deployments from the macOS menu bar">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="macOS Deployment Monitor for Your Menu Bar | DeployBar">
+    <meta name="twitter:title" content="DeployBar — Push your code. Close the tabs.">
     <meta name="twitter:description" content="Monitor cloud deployments and get native status alerts without keeping provider dashboards open.">
-    <meta name="twitter:image" content="https://deploy.bar/assets/deploybar-index-first-screen.png">
+    <meta name="twitter:image" content="https://deploy.bar/assets/deploybar-share.jpg">
     <meta name="twitter:image:alt" content="DeployBar monitoring cloud deployments from the macOS menu bar">
     <link rel="icon" type="image/svg+xml" href="assets/deploybar-logo-dark.svg" media="(prefers-color-scheme: light)">
     <link rel="icon" type="image/svg+xml" href="assets/deploybar-logo-light.svg" media="(prefers-color-scheme: dark)">
     <link rel="icon" href="assets/deploybar-icon.png">
+    <link rel="preload" as="image" href="assets/deploybar-logo-dark.svg" type="image/svg+xml">
     <link rel="preload" as="image" href="assets/macos-desktop-wallpaper.jpg" type="image/jpeg" fetchpriority="high">
+    <link rel="stylesheet" href="site.css">
+    <script src="site.js" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -44,8 +47,12 @@
             "name": "DeployBar",
             "description": "A free, open-source macOS menu bar app for monitoring cloud deployment status.",
             "inLanguage": "en",
-            "publisher": { "@id": "https://deploy.bar/#organization" },
-            "about": { "@id": "https://deploy.bar/#software" }
+            "publisher": {
+              "@id": "https://deploy.bar/#organization"
+            },
+            "about": {
+              "@id": "https://deploy.bar/#software"
+            }
           },
           {
             "@type": "Organization",
@@ -63,16 +70,18 @@
             "@id": "https://deploy.bar/#software",
             "name": "DeployBar",
             "url": "https://deploy.bar/",
-            "description": "DeployBar monitors cloud deployments from the macOS menu bar and sends native alerts when a deployment starts, succeeds, fails, cancels, or disappears.",
+            "description": "DeployBar tracks deployments across 11 providers in your Mac menu bar and sends native notifications when a deployment starts, ships, or fails.",
             "applicationCategory": "DeveloperApplication",
             "applicationSubCategory": "Deployment monitoring",
             "operatingSystem": "macOS 13 or later",
             "isAccessibleForFree": true,
-            "image": "https://deploy.bar/assets/deploybar-index-first-screen.png",
-            "downloadUrl": "https://github.com/snapre/DeployBar/releases/latest",
+            "image": "https://deploy.bar/assets/deploybar-share.jpg",
+            "downloadUrl": "https://github.com/snapre/DeployBar/releases/download/v0.1.33/DeployBar-0.1.33-macOS.zip",
             "codeRepository": "https://github.com/snapre/DeployBar",
             "license": "https://github.com/snapre/DeployBar/blob/main/LICENSE",
-            "publisher": { "@id": "https://deploy.bar/#organization" },
+            "publisher": {
+              "@id": "https://deploy.bar/#organization"
+            },
             "offers": {
               "@type": "Offer",
               "price": "0",
@@ -99,50 +108,58 @@
             "mainEntity": [
               {
                 "@type": "Question",
-                "name": "What is DeployBar?",
+                "name": "Can I try DeployBar before connecting an account?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "DeployBar is a native macOS 13+ menu bar app that monitors cloud deployment status and sends alerts when deployments start, succeed, fail, cancel, or disappear."
+                  "text": "Yes. The app opens with sample deployments, so you can explore the menu bar without an API token. Sample data turns off when you connect your first provider."
                 }
               },
               {
                 "@type": "Question",
-                "name": "Which deployment providers does DeployBar monitor?",
+                "name": "How often does DeployBar check for changes?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "DeployBar monitors Vercel, Railway, Netlify, Render, Cloudflare Pages, Cloudflare Workers, DigitalOcean App Platform, Heroku, Fly.io, GitHub Deployments, and GitLab Deployments."
+                  "text": "By default, once a minute. When DeployBar detects a queued or active deployment, it checks every 10 seconds. You can change the interval or switch to manual refresh in Settings. Repeated errors slow polling down."
                 }
               },
               {
                 "@type": "Question",
-                "name": "Can DeployBar monitor multiple deployment providers at once?",
+                "name": "Will I get alerts while my Mac is asleep?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes. DeployBar normalizes deployments from multiple configured providers and accounts into one menu bar status and one compact popover."
+                  "text": "Automatic checks pause while your Mac is locked, the display is asleep, or the Mac is sleeping. With automatic refresh enabled, DeployBar checks again when you return."
                 }
               },
               {
                 "@type": "Question",
-                "name": "Where does DeployBar store provider API tokens?",
+                "name": "Can I watch just production?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Provider tokens stay in the macOS Keychain. Non-secret settings stay in a local JSON file, and DeployBar has no hosted credential sync."
+                  "text": "Yes, on providers that support environment filters. For example, choose your Vercel project and set the target to Production, or select the production service and environment on Railway."
                 }
               },
               {
                 "@type": "Question",
-                "name": "Is DeployBar free and open source?",
+                "name": "Does DeployBar track every GitHub Actions run?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes. DeployBar is free and open source under the MIT License, with its source code available on GitHub."
+                  "text": "DeployBar reads GitHub Deployments and their statuses. A workflow appears when it creates a deployment record. An ordinary test run without a deployment won’t appear."
                 }
               },
               {
                 "@type": "Question",
-                "name": "How do I install DeployBar on macOS?",
+                "name": "How do I remove a token?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Install the signed and notarized app with Homebrew using brew install --cask snapre/tap/deploybar, or download the latest release from GitHub."
+                  "text": "Open Settings → Providers and remove the account from the Accounts list. This deletes its saved token from Keychain. To revoke the token itself, use the provider’s own settings."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which Macs are supported?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "DeployBar runs on macOS 13 Ventura or later, on both Apple silicon and Intel Macs. It’s free and open source under the MIT license."
                 }
               }
             ]
@@ -150,1994 +167,303 @@
         ]
       }
     </script>
-    <script>
-      (() => {
-        const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
-        document.documentElement.dataset.resolvedTheme = systemTheme.matches ? "dark" : "light";
-      })();
-    </script>
-    <style>
-      :root {
-        color-scheme: light dark;
-        --paper: #f5f7f0;
-        --paper-strong: #ffffff;
-        --ink: #111814;
-        --muted: #5d665f;
-        --line: #d9ded5;
-        --line-strong: #bac5bc;
-        --green: #118a57;
-        --blue: #256ec6;
-        --cyan: #0b8093;
-        --amber: #c06b1a;
-        --red: #bd3a34;
-        --grid-line: rgba(17, 24, 20, 0.045);
-        --topbar-bg: rgba(245, 247, 240, 0.86);
-        --topbar-line: rgba(17, 24, 20, 0.09);
-        --surface: rgba(255, 255, 255, 0.76);
-        --surface-soft: rgba(255, 255, 255, 0.55);
-        --surface-strong: rgba(255, 255, 255, 0.92);
-        --surface-solid: #ffffff;
-        --lead: #38423b;
-        --code-ink: #28312b;
-        --button-primary-ink: #ffffff;
-        --menu-border: rgba(17, 24, 20, 0.18);
-        --summary-bg: linear-gradient(90deg, rgba(17, 138, 87, 0.13), rgba(37, 110, 198, 0.1)), #ffffff;
-        --feature-bg: rgba(255, 255, 255, 0.46);
-        --terminal-bg: #111814;
-        --terminal-ink: #e8efe9;
-        --terminal-border: #1b261f;
-        --focus-ring: rgba(37, 110, 198, 0.38);
-        --status-pulse: rgba(37, 110, 198, 0.26);
-        --app-icon-filter: none;
-        --brand-vercel: #111814;
-        --brand-railway: #0b0d0e;
-        --brand-netlify: #00ad9f;
-        --brand-render: #13b887;
-        --brand-cloudflare: #f38020;
-        --brand-digitalocean: #0080ff;
-        --brand-heroku: #430098;
-        --brand-flyio: #7c3aed;
-        --brand-github: #181717;
-        --brand-gitlab: #fc6d26;
-        --shadow: 0 22px 70px rgba(22, 31, 26, 0.14);
-        --radius: 8px;
-      }
-
-      :root[data-theme="dark"] {
-        color-scheme: dark;
-        --paper: #0b0f0d;
-        --paper-strong: #121915;
-        --ink: #edf4ee;
-        --muted: #a4afa7;
-        --line: #26322b;
-        --line-strong: #435147;
-        --green: #4fd39c;
-        --blue: #7eb2ff;
-        --cyan: #59cedb;
-        --amber: #f2b760;
-        --red: #ff756d;
-        --grid-line: rgba(237, 244, 238, 0.052);
-        --topbar-bg: rgba(11, 15, 13, 0.82);
-        --topbar-line: rgba(237, 244, 238, 0.1);
-        --surface: rgba(18, 25, 21, 0.74);
-        --surface-soft: rgba(21, 30, 25, 0.62);
-        --surface-strong: rgba(18, 25, 21, 0.94);
-        --surface-solid: #121915;
-        --lead: #c9d3cc;
-        --code-ink: #d9e5dc;
-        --button-primary-ink: #08110d;
-        --menu-border: rgba(237, 244, 238, 0.16);
-        --summary-bg: linear-gradient(90deg, rgba(79, 211, 156, 0.18), rgba(126, 178, 255, 0.13)), #121915;
-        --feature-bg: rgba(18, 25, 21, 0.58);
-        --terminal-bg: #050806;
-        --terminal-ink: #e8f4eb;
-        --terminal-border: #26322b;
-        --focus-ring: rgba(126, 178, 255, 0.42);
-        --status-pulse: rgba(126, 178, 255, 0.24);
-        --app-icon-filter: invert(1);
-        --brand-vercel: #f4faf6;
-        --brand-railway: #eef6f0;
-        --brand-heroku: #a978ff;
-        --brand-github: #f1f7f2;
-        --shadow: 0 24px 80px rgba(0, 0, 0, 0.48);
-      }
-
-      @media (prefers-color-scheme: dark) {
-        :root[data-theme="system"] {
-          color-scheme: dark;
-          --paper: #0b0f0d;
-          --paper-strong: #121915;
-          --ink: #edf4ee;
-          --muted: #a4afa7;
-          --line: #26322b;
-          --line-strong: #435147;
-          --green: #4fd39c;
-          --blue: #7eb2ff;
-          --cyan: #59cedb;
-          --amber: #f2b760;
-          --red: #ff756d;
-          --grid-line: rgba(237, 244, 238, 0.052);
-          --topbar-bg: rgba(11, 15, 13, 0.82);
-          --topbar-line: rgba(237, 244, 238, 0.1);
-          --surface: rgba(18, 25, 21, 0.74);
-          --surface-soft: rgba(21, 30, 25, 0.62);
-          --surface-strong: rgba(18, 25, 21, 0.94);
-          --surface-solid: #121915;
-          --lead: #c9d3cc;
-          --code-ink: #d9e5dc;
-          --button-primary-ink: #08110d;
-          --menu-border: rgba(237, 244, 238, 0.16);
-          --summary-bg: linear-gradient(90deg, rgba(79, 211, 156, 0.18), rgba(126, 178, 255, 0.13)), #121915;
-          --feature-bg: rgba(18, 25, 21, 0.58);
-          --terminal-bg: #050806;
-          --terminal-ink: #e8f4eb;
-          --terminal-border: #26322b;
-          --focus-ring: rgba(126, 178, 255, 0.42);
-          --status-pulse: rgba(126, 178, 255, 0.24);
-          --app-icon-filter: invert(1);
-          --brand-vercel: #f4faf6;
-          --brand-railway: #eef6f0;
-          --brand-heroku: #a978ff;
-          --brand-github: #f1f7f2;
-          --shadow: 0 24px 80px rgba(0, 0, 0, 0.48);
-        }
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      html {
-        scroll-behavior: smooth;
-      }
-
-      body {
-        margin: 0;
-        color: var(--ink);
-        background:
-          linear-gradient(var(--grid-line) 1px, transparent 1px),
-          linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
-          var(--paper);
-        background-size: 48px 48px;
-        font-family: "Avenir Next", "Segoe UI", sans-serif;
-        line-height: 1.5;
-      }
-
-      body::before {
-        content: "";
-        position: fixed;
-        inset: 0;
-        z-index: -1;
-        pointer-events: none;
-        background:
-          linear-gradient(120deg, transparent 0 18%, rgba(17, 138, 87, 0.06) 18% 18.4%, transparent 18.4% 100%),
-          linear-gradient(300deg, transparent 0 64%, rgba(192, 107, 26, 0.08) 64% 64.35%, transparent 64.35% 100%);
-      }
-
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      .site-shell {
-        width: min(1160px, calc(100% - 40px));
-        margin: 0 auto;
-      }
-
-      .topbar {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        z-index: 20;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.22);
-        background: rgba(29, 128, 187, 0.70);
-        color: #ffffff;
-        backdrop-filter: blur(18px) saturate(1.2);
-      }
-
-      .topbar .site-shell {
-        width: 100%;
-        max-width: none;
-      }
-
-      .nav {
-        width: 100%;
-        height: 30px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        padding: 0 14px;
-      }
-
-      .menu-left {
-        min-width: 0;
-        display: flex;
-        align-items: center;
-        height: 30px;
-        gap: 18px;
-      }
-
-      .apple-menu {
-        height: 30px;
-        display: flex;
-        align-items: center;
-        flex: none;
-        color: rgba(255, 255, 255, 0.94);
-        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
-        font-size: 20px;
-        line-height: 1;
-        transform: translateY(0);
-      }
-
-      .brand {
-        height: 30px;
-        display: flex;
-        align-items: center;
-        flex: none;
-        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
-        font-size: 13px;
-        font-weight: 600;
-        line-height: 30px;
-      }
-
-      .nav-links {
-        display: flex;
-        align-items: center;
-        height: 30px;
-        gap: 18px;
-        min-width: 0;
-      }
-
-      .nav-controls {
-        display: flex;
-        align-items: center;
-        justify-content: flex-end;
-        gap: 12px;
-      }
-
-      .nav-links a {
-        height: 30px;
-        display: flex;
-        align-items: center;
-        border: 0;
-        border-radius: 0;
-        padding: 0;
-        color: rgba(255, 255, 255, 0.90);
-        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
-        font-size: 13px;
-        font-weight: 400;
-        line-height: 30px;
-      }
-
-      .nav-links a:hover {
-        color: #ffffff;
-      }
-
-      .nav-links a:focus-visible {
-        outline: none;
-      }
-
-      .hero {
-        --hero-ink: #07110d;
-        --hero-lead: #26342d;
-        --hero-muted: #58645d;
-        --hero-surface: rgba(255, 255, 255, 0.68);
-        --hero-line: rgba(17, 24, 20, 0.18);
-        --hero-button-ink: #ffffff;
-        position: relative;
-        width: 100%;
-        max-width: none;
-        min-height: 100vh;
-        display: grid;
-        grid-template-columns: minmax(340px, 560px) minmax(460px, 1fr);
-        align-items: center;
-        gap: clamp(36px, 5vw, 92px);
-        margin: 0;
-        padding: clamp(44px, 5vh, 58px) clamp(72px, 8vw, 180px) clamp(42px, 8vh, 82px);
-        overflow: hidden;
-        isolation: isolate;
-        background:
-          linear-gradient(90deg, rgba(246, 249, 243, 0.92) 0%, rgba(246, 249, 243, 0.75) 32%, rgba(246, 249, 243, 0.17) 58%, rgba(246, 249, 243, 0.02) 100%),
-          linear-gradient(180deg, rgba(10, 42, 61, 0.06), rgba(10, 42, 61, 0.18)),
-          url("assets/macos-desktop-wallpaper.jpg") center / cover no-repeat;
-      }
-
-      .site-shell.hero {
-        width: 100%;
-        max-width: none;
-      }
-
-      .hero::after {
-        content: "";
-        position: absolute;
-        inset: auto 0 0;
-        height: 28%;
-        background: linear-gradient(180deg, transparent, rgba(7, 16, 13, 0.20));
-        pointer-events: none;
-      }
-
-      .hero-copy,
-      .product-visual {
-        position: relative;
-        z-index: 1;
-      }
-
-      .hero-copy {
-        z-index: 2;
-        align-self: center;
-        max-width: 560px;
-        transform: translate(clamp(44px, 3.2vw, 74px), clamp(-156px, -13vh, -112px));
-      }
-
-      .eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 9px;
-        margin-bottom: 22px;
-        color: #08663f;
-        font-size: 0.82rem;
-        font-weight: 800;
-        text-transform: uppercase;
-        text-shadow: 0 1px 12px rgba(255, 255, 255, 0.72);
-      }
-
-      .eyebrow::before {
-        content: "";
-        width: 41px;
-        height: 9px;
-        border-radius: 999px;
-        background:
-          radial-gradient(circle at 4.5px 50%, currentColor 0 4.5px, transparent 4.8px),
-          radial-gradient(circle at 20.5px 50%, var(--blue) 0 4.5px, transparent 4.8px),
-          radial-gradient(circle at 36.5px 50%, var(--amber) 0 4.5px, transparent 4.8px);
-      }
-
-      h1,
-      h2,
-      h3,
-      p {
-        margin-top: 0;
-      }
-
-      h1 {
-        margin-bottom: 22px;
-        font-family: "Iowan Old Style", Georgia, serif;
-        font-size: clamp(3.15rem, 4.25vw, 4.2rem);
-        line-height: 1.01;
-        letter-spacing: 0;
-      }
-
-      .hero h1 {
-        color: var(--hero-ink);
-        text-shadow: 0 1px 24px rgba(255, 255, 255, 0.42);
-      }
-
-      .lead {
-        max-width: 650px;
-        margin-bottom: 30px;
-        color: var(--hero-lead);
-        font-size: 1.22rem;
-        text-shadow: 0 1px 18px rgba(255, 255, 255, 0.68);
-      }
-
-      .actions {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 12px;
-        margin-bottom: 22px;
-      }
-
-      .button {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 46px;
-        border: 1px solid var(--ink);
-        border-radius: 8px;
-        padding: 0 18px;
-        font-weight: 800;
-        transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
-      }
-
-      .button.primary {
-        color: var(--button-primary-ink);
-        background: var(--ink);
-        box-shadow: 0 16px 36px rgba(17, 24, 20, 0.2);
-      }
-
-      .button.secondary {
-        background: var(--surface-soft);
-      }
-
-      .button:hover,
-      .button:focus-visible {
-        transform: translateY(-2px);
-        outline: none;
-      }
-
-      .button:focus-visible {
-        box-shadow: 0 0 0 4px var(--focus-ring);
-      }
-
-      .hero .button {
-        border-color: var(--hero-ink);
-      }
-
-      .hero .button.primary {
-        color: var(--hero-button-ink);
-        background: var(--hero-ink);
-      }
-
-      .hero .button.secondary {
-        color: var(--hero-ink);
-        background: var(--hero-surface);
-      }
-
-      .install-line {
-        display: inline-flex;
-        align-items: center;
-        appearance: none;
-        -webkit-appearance: none;
-        max-width: 100%;
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        background: var(--surface-soft);
-        color: var(--code-ink);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
-        cursor: pointer;
-        font: inherit;
-        overflow: hidden;
-        padding: 0;
-        text-align: left;
-        transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
-      }
-
-      .install-line:hover,
-      .install-line:focus-visible {
-        transform: translateY(-1px);
-        outline: none;
-      }
-
-      .install-line:focus-visible {
-        box-shadow: 0 0 0 4px var(--focus-ring), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-      }
-
-      .hero .install-line {
-        border-color: var(--hero-line);
-        background: var(--hero-surface);
-        color: var(--hero-ink);
-      }
-
-      .install-line .install-label {
-        flex: none;
-        padding: 12px 14px;
-        border-right: 1px solid var(--line);
-        color: var(--muted);
-        font-size: 0.84rem;
-        font-weight: 800;
-      }
-
-      .hero .install-line .install-label {
-        border-color: var(--hero-line);
-        color: var(--hero-muted);
-      }
-
-      .install-line code {
-        min-width: 0;
-        padding: 12px 14px;
-        overflow-x: auto;
-        font-family: "SFMono-Regular", Consolas, monospace;
-        font-size: 0.88rem;
-        pointer-events: none;
-        white-space: nowrap;
-      }
-
-      .copy-glyph {
-        width: 46px;
-        min-height: 100%;
-        align-self: stretch;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        flex: none;
-        border-left: 1px solid var(--line);
-        color: var(--muted);
-      }
-
-      .hero .copy-glyph {
-        border-color: var(--hero-line);
-        color: var(--hero-muted);
-      }
-
-      .copy-glyph svg {
-        width: 18px;
-        height: 18px;
-        display: block;
-      }
-
-      .copy-check {
-        display: none;
-      }
-
-      .copy-check[hidden],
-      .install-line:not([data-copied="true"]) .copy-check {
-        display: none !important;
-      }
-
-      .copy-box[hidden],
-      .install-line[data-copied="true"] .copy-box {
-        display: none !important;
-      }
-
-      .install-line[data-copied="true"] .copy-glyph {
-        color: var(--green);
-      }
-
-      .install-line[data-copied="true"] .copy-check:not([hidden]) {
-        display: block;
-      }
-
-      .producthunt-badge {
-        display: inline-flex;
-        align-items: center;
-        max-width: 100%;
-        margin-top: 16px;
-        border-radius: 8px;
-        transition: transform 160ms ease, box-shadow 160ms ease;
-      }
-
-      .producthunt-badge:hover,
-      .producthunt-badge:focus-visible {
-        transform: translateY(-2px);
-        outline: none;
-      }
-
-      .producthunt-badge:focus-visible {
-        box-shadow: 0 0 0 4px var(--focus-ring);
-      }
-
-      .producthunt-badge img {
-        display: block;
-        width: 250px;
-        max-width: 100%;
-        height: 54px;
-      }
-
-      .meta {
-        margin: 18px 0 0;
-        color: var(--muted);
-        font-size: 0.93rem;
-      }
-
-      .hero .meta {
-        color: var(--hero-muted);
-      }
-
-      .product-visual {
-        position: absolute;
-        top: 32px;
-        right: clamp(48px, 8.6vw, 176px);
-        width: clamp(318px, 23.5vw, 360px);
-        aspect-ratio: 840 / 1572;
-        min-height: calc(100vh - 32px);
-        animation: visual-rise 720ms 140ms both cubic-bezier(0.2, 0.72, 0.18, 1);
-        pointer-events: none;
-      }
-
-      .mac-desktop {
-        position: relative;
-        height: 100%;
-        min-height: calc(100vh - 30px);
-      }
-
-      .mac-status-item {
-        position: relative;
-        width: 28px;
-        height: 18px;
-        display: grid;
-        place-items: center;
-        flex: none;
-      }
-
-      .mac-status-item svg {
-        width: 28px;
-        height: 18px;
-        display: block;
-      }
-
-      .menu-status-dot {
-        fill: var(--green);
-        animation: menu-status-dot-cycle 15s infinite;
-      }
-
-      .menu-status {
-        display: flex;
-        align-items: center;
-        gap: 18px;
-        color: rgba(255, 255, 255, 0.84);
-        font-size: 13px;
-        font-weight: 400;
-        white-space: nowrap;
-      }
-
-      .system-status-icon {
-        width: auto;
-        height: 14px;
-        display: block;
-        object-fit: contain;
-        opacity: 0.78;
-        filter: brightness(0) invert(1);
-      }
-
-      .system-status-icon.control-center {
-        height: 14px;
-      }
-
-      .system-status-icon.battery {
-        height: 13px;
-      }
-
-      .system-status-icon.wifi {
-        height: 12px;
-      }
-
-      .system-status-icon.spotlight {
-        height: 14px;
-        opacity: 0.62;
-      }
-
-      .menu-status time {
-        margin-left: 3px;
-        font-weight: 600;
-      }
-
-      .mac-popover {
-        position: absolute;
-        z-index: 3;
-        top: 0;
-        right: 0;
-        width: 100%;
-      }
-
-      .mac-popover::before {
-        content: "";
-        position: absolute;
-        inset: 10px;
-        z-index: -1;
-        border-radius: 26px;
-        background: rgba(255, 255, 255, 0.58);
-        filter: blur(28px);
-      }
-
-      .product-screenshot {
-        display: block;
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        opacity: 0;
-        animation: preview-cycle 15s infinite;
-      }
-
-      .product-screenshot img {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-      }
-
-      .product-screenshot:nth-child(2) {
-        animation-delay: 5s;
-      }
-
-      .product-screenshot:nth-child(3) {
-        animation-delay: 10s;
-      }
-
-      .product-carousel {
-        position: relative;
-        aspect-ratio: 840 / 1572;
-        filter: drop-shadow(0 28px 54px rgba(17, 24, 20, 0.26));
-      }
-
-      .product-carousel-dots {
-        position: absolute;
-        right: 16%;
-        bottom: 4.6%;
-        display: flex;
-        gap: 6px;
-        padding: 5px 7px;
-        border: 1px solid rgba(17, 24, 20, 0.08);
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.72);
-        backdrop-filter: blur(10px);
-      }
-
-      .product-carousel-dots span {
-        --active-dot: var(--green);
-        width: 6px;
-        height: 6px;
-        border-radius: 999px;
-        background: var(--line-strong);
-        opacity: 0.55;
-        animation: preview-dot-cycle 15s infinite;
-      }
-
-      .product-carousel-dots span:nth-child(2) {
-        --active-dot: var(--blue);
-        animation-delay: 5s;
-      }
-
-      .product-carousel-dots span:nth-child(3) {
-        --active-dot: #ff3b3b;
-        animation-delay: 10s;
-      }
-
-      section {
-        padding: 72px 0;
-      }
-
-      .section-heading {
-        max-width: 740px;
-        margin-bottom: 28px;
-      }
-
-      h2 {
-        margin-bottom: 12px;
-        font-family: "Iowan Old Style", Georgia, serif;
-        font-size: 2.45rem;
-        line-height: 1.05;
-        letter-spacing: 0;
-      }
-
-      .section-heading p {
-        color: var(--muted);
-        font-size: 1.04rem;
-      }
-
-      .provider-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 12px;
-      }
-
-      .provider {
-        min-height: 116px;
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        padding: 16px;
-        background: var(--surface);
-        box-shadow: 0 1px 0 rgba(255, 255, 255, 0.2) inset;
-        transition: border-color 180ms ease, transform 180ms ease, background 180ms ease;
-      }
-
-      .provider-heading {
-        display: flex;
-        align-items: center;
-        gap: 11px;
-        margin-bottom: 7px;
-      }
-
-      .provider-icon-frame {
-        width: 34px;
-        height: 34px;
-        display: grid;
-        flex: none;
-        place-items: center;
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        background: var(--surface-soft);
-      }
-
-      .provider-icon {
-        width: 21px;
-        height: 21px;
-        display: block;
-        background: var(--brand, var(--ink));
-        mask: var(--icon) center / contain no-repeat;
-        -webkit-mask: var(--icon) center / contain no-repeat;
-      }
-
-      .provider strong {
-        font-size: 1.08rem;
-      }
-
-      .provider-description {
-        display: block;
-        color: var(--muted);
-        font-size: 0.92rem;
-      }
-
-      .feature-band {
-        border-top: 1px solid var(--line);
-        border-bottom: 1px solid var(--line);
-        background: var(--feature-bg);
-      }
-
-      .feature-grid {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 14px;
-      }
-
-      .feature {
-        border-left: 3px solid var(--green);
-        padding: 4px 0 4px 16px;
-      }
-
-      .feature:nth-child(2) {
-        border-color: var(--blue);
-      }
-
-      .feature:nth-child(3) {
-        border-color: var(--amber);
-      }
-
-      .feature:nth-child(4) {
-        border-color: var(--cyan);
-      }
-
-      .feature h3 {
-        margin-bottom: 7px;
-        font-size: 1rem;
-      }
-
-      .feature p {
-        margin-bottom: 0;
-        color: var(--muted);
-        font-size: 0.92rem;
-      }
-
-      .build-panel {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 24px;
-        align-items: start;
-      }
-
-      .build-panel > * {
-        min-width: 0;
-      }
-
-      .command-box {
-        min-width: 0;
-        max-width: 100%;
-        border: 1px solid var(--terminal-border);
-        border-radius: 8px;
-        background: var(--terminal-bg);
-        color: var(--terminal-ink);
-        overflow: hidden;
-        box-shadow: var(--shadow);
-      }
-
-      .command-box header {
-        display: flex;
-        align-items: center;
-        gap: 7px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-        padding: 12px 14px;
-      }
-
-      .command-box header span {
-        width: 9px;
-        height: 9px;
-        border-radius: 50%;
-        background: #ff6f61;
-      }
-
-      .command-box header span:nth-child(2) {
-        background: #f8c14a;
-      }
-
-      .command-box header span:nth-child(3) {
-        background: #58c472;
-      }
-
-      pre {
-        max-width: 100%;
-        margin: 0;
-        padding: 18px;
-        overflow-x: auto;
-      }
-
-      code {
-        font-family: "SFMono-Regular", Consolas, monospace;
-      }
-
-      .privacy-list {
-        display: grid;
-        gap: 10px;
-        margin: 0;
-        padding: 0;
-        list-style: none;
-      }
-
-      .privacy-list li {
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        padding: 14px 16px;
-        background: var(--surface);
-      }
-
-      .faq-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-      }
-
-      .faq-item {
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        padding: 18px;
-        background: var(--surface);
-      }
-
-      .faq-item h3 {
-        margin-bottom: 8px;
-        font-size: 1.02rem;
-      }
-
-      .faq-item p {
-        margin-bottom: 0;
-        color: var(--muted);
-        font-size: 0.94rem;
-      }
-
-      .site-footer {
-        border-top: 1px solid var(--line);
-        padding: 30px 0 44px;
-        color: var(--muted);
-        font-size: 0.9rem;
-      }
-
-      .site-footer .site-shell {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-      }
-
-      .footer-links {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 14px;
-      }
-
-      .footer-links a {
-        font-weight: 800;
-      }
-
-      .hero > div:first-child,
-      .provider,
-      .feature,
-      .faq-item,
-      .command-box,
-      .privacy-list li {
-        animation: content-rise 620ms both cubic-bezier(0.2, 0.72, 0.18, 1);
-      }
-
-      .provider:nth-child(2),
-      .feature:nth-child(2),
-      .privacy-list li:nth-child(2) {
-        animation-delay: 70ms;
-      }
-
-      .provider:nth-child(3),
-      .feature:nth-child(3),
-      .privacy-list li:nth-child(3) {
-        animation-delay: 120ms;
-      }
-
-      .provider:nth-child(n + 4),
-      .feature:nth-child(4) {
-        animation-delay: 170ms;
-      }
-
-      @media (hover: hover) {
-        .provider:hover {
-          border-color: var(--line-strong);
-          transform: translateY(-2px);
-        }
-      }
-
-      @keyframes content-rise {
-        from {
-          opacity: 0;
-          transform: translateY(18px);
-        }
-
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      @keyframes visual-rise {
-        from {
-          opacity: 0;
-          transform: translateY(24px) scale(0.98);
-        }
-
-        to {
-          opacity: 1;
-          transform: translateY(0) scale(1);
-        }
-      }
-
-      @keyframes preview-cycle {
-        0%,
-        30% {
-          opacity: 1;
-        }
-
-        36%,
-        94% {
-          opacity: 0;
-        }
-
-        100% {
-          opacity: 1;
-        }
-      }
-
-      @keyframes preview-dot-cycle {
-        0%,
-        30% {
-          width: 16px;
-          background: var(--active-dot);
-          opacity: 1;
-        }
-
-        36%,
-        100% {
-          width: 6px;
-          background: var(--line-strong);
-          opacity: 0.55;
-        }
-      }
-
-      @keyframes menu-status-dot-cycle {
-        0%,
-        33.32%,
-        100% {
-          fill: var(--green);
-        }
-
-        33.33%,
-        66.65% {
-          fill: var(--blue);
-        }
-
-        66.66%,
-        99.98% {
-          fill: #ff3b3b;
-        }
-      }
-
-      :root[data-theme="dark"] .topbar,
-      :root[data-theme="system"][data-resolved-theme="dark"] .topbar {
-        border-bottom-color: rgba(255, 255, 255, 0.12);
-        background: rgba(12, 18, 23, 0.66);
-      }
-
-      :root[data-theme="dark"] .hero,
-      :root[data-theme="system"][data-resolved-theme="dark"] .hero {
-        --hero-ink: #f5fbf6;
-        --hero-lead: #d9e5df;
-        --hero-muted: rgba(226, 235, 229, 0.74);
-        --hero-surface: rgba(9, 15, 13, 0.54);
-        --hero-line: rgba(255, 255, 255, 0.16);
-        --hero-button-ink: #06100c;
-        background:
-          linear-gradient(90deg, rgba(5, 12, 15, 0.88) 0%, rgba(5, 12, 15, 0.72) 34%, rgba(5, 12, 15, 0.26) 60%, rgba(5, 12, 15, 0.06) 100%),
-          linear-gradient(180deg, rgba(7, 12, 16, 0.14), rgba(4, 8, 10, 0.34)),
-          url("assets/macos-desktop-wallpaper.jpg") center / cover no-repeat;
-      }
-
-      :root[data-theme="dark"] .hero h1,
-      :root[data-theme="system"][data-resolved-theme="dark"] .hero h1,
-      :root[data-theme="dark"] .lead,
-      :root[data-theme="system"][data-resolved-theme="dark"] .lead,
-      :root[data-theme="dark"] .eyebrow,
-      :root[data-theme="system"][data-resolved-theme="dark"] .eyebrow {
-        text-shadow: 0 2px 22px rgba(0, 0, 0, 0.44);
-      }
-
-      :root[data-theme="dark"] .eyebrow,
-      :root[data-theme="system"][data-resolved-theme="dark"] .eyebrow {
-        color: #74d8a8;
-      }
-
-      :root[data-theme="dark"] .hero .install-line,
-      :root[data-theme="system"][data-resolved-theme="dark"] .hero .install-line,
-      :root[data-theme="dark"] .hero .button.secondary,
-      :root[data-theme="system"][data-resolved-theme="dark"] .hero .button.secondary {
-        backdrop-filter: blur(14px) saturate(1.1);
-      }
-
-      @media (max-width: 900px) {
-        .hero {
-          grid-template-columns: minmax(0, 1fr);
-          min-height: 100vh;
-          min-height: 100svh;
-          display: flex;
-          flex-direction: column;
-          align-items: stretch;
-          gap: 28px;
-          padding: 56px 0 58px;
-          background:
-            linear-gradient(90deg, rgba(5, 28, 42, 0.28) 0%, rgba(5, 28, 42, 0.08) 48%, rgba(5, 28, 42, 0.02) 100%),
-            linear-gradient(180deg, rgba(246, 249, 243, 0.02) 0%, rgba(246, 249, 243, 0.08) 50%, rgba(7, 16, 13, 0.24) 100%),
-            url("assets/macos-desktop-wallpaper.jpg") 64% top / cover no-repeat;
-        }
-
-        .hero::after {
-          height: 45%;
-          background: linear-gradient(180deg, transparent, rgba(7, 16, 13, 0.36));
-        }
-
-        .hero-copy {
-          order: 2;
-          width: min(560px, calc(100% - 48px));
-          max-width: none;
-          margin: 0 auto;
-          transform: none;
-        }
-
-        .product-visual {
-          position: relative;
-          order: 1;
-          top: auto;
-          right: auto;
-          bottom: auto;
-          justify-self: auto;
-          width: clamp(340px, 56vw, 460px);
-          min-height: 0;
-          margin: 0 0 0 clamp(32px, 9vw, 86px);
-        }
-
-        .mac-desktop {
-          height: 100%;
-          min-height: 0;
-        }
-
-        .mac-popover {
-          top: 0;
-          right: 0;
-          width: 100%;
-          transform: none;
-        }
-
-        h1 {
-          font-size: 3.4rem;
-        }
-
-        .provider-grid,
-        .feature-grid,
-        .faq-grid,
-        .build-panel {
-          grid-template-columns: 1fr;
-        }
-
-        .nav {
-          align-items: center;
-        }
-
-        .menu-left {
-          gap: 22px;
-        }
-
-        .nav-controls {
-          gap: 9px;
-        }
-
-        .nav-links a:nth-child(n + 4),
-        .system-status-icon.spotlight {
-          display: none;
-        }
-
-        :root[data-theme="dark"] .hero,
-        :root[data-theme="system"][data-resolved-theme="dark"] .hero {
-          background:
-            linear-gradient(90deg, rgba(3, 12, 18, 0.42) 0%, rgba(3, 12, 18, 0.16) 52%, rgba(3, 12, 18, 0.04) 100%),
-            linear-gradient(180deg, rgba(5, 12, 15, 0.04) 0%, rgba(5, 12, 15, 0.16) 50%, rgba(4, 8, 10, 0.48) 100%),
-            url("assets/macos-desktop-wallpaper.jpg") 64% top / cover no-repeat;
-        }
-      }
-
-      @media (max-width: 620px) {
-        .site-shell {
-          width: min(100% - 24px, 1160px);
-        }
-
-        .nav {
-          height: 32px;
-          min-height: 32px;
-          align-items: center;
-          justify-content: space-between;
-          padding: 0 10px;
-          gap: 8px;
-        }
-
-        .menu-left {
-          min-width: 0;
-          max-width: 126px;
-          height: 32px;
-          display: flex;
-          align-items: center;
-          gap: 14px;
-          overflow: hidden;
-          flex: none;
-        }
-
-        .apple-menu,
-        .brand {
-          height: 32px;
-          line-height: 32px;
-        }
-
-        .apple-menu {
-          font-size: 20px;
-        }
-
-        .brand {
-          width: auto;
-          min-width: 0;
-          overflow: hidden;
-          font-size: 0.92rem;
-          font-weight: 700;
-          text-overflow: clip;
-          white-space: nowrap;
-        }
-
-        .nav-links {
-          display: none;
-        }
-
-        .nav-controls {
-          min-width: 0;
-          height: 32px;
-          justify-content: flex-end;
-          flex: 1 1 auto;
-          padding: 0;
-          gap: 0;
-        }
-
-        .menu-status {
-          width: auto;
-          min-width: 0;
-          height: 32px;
-          justify-content: flex-end;
-          gap: clamp(7px, 2.6vw, 12px);
-          overflow: hidden;
-          font-size: clamp(11px, 3.05vw, 13px);
-        }
-
-        .menu-status time {
-          display: block;
-          flex: 0 1 auto;
-          min-width: 0;
-          overflow: hidden;
-          text-overflow: ellipsis;
-          white-space: nowrap;
-          font-weight: 700;
-        }
-
-        .system-status-icon.wifi {
-          display: block;
-        }
-
-        .system-status-icon.battery,
-        .system-status-icon.control-center,
-        .system-status-icon.spotlight {
-          display: none;
-        }
-
-        .hero {
-          width: 100%;
-          min-height: 100vh;
-          min-height: 100svh;
-          grid-template-columns: minmax(0, 1fr);
-          display: flex;
-          flex-direction: column;
-          align-items: start;
-          gap: 16px;
-          padding: 34px 0 36px;
-          background:
-            linear-gradient(90deg, rgba(5, 28, 42, 0.30) 0%, rgba(5, 28, 42, 0.10) 48%, rgba(5, 28, 42, 0.03) 100%),
-            linear-gradient(180deg, rgba(246, 249, 243, 0.00) 0%, rgba(246, 249, 243, 0.06) 50%, rgba(7, 16, 13, 0.34) 100%),
-            url("assets/macos-desktop-wallpaper.jpg") 66% top / cover no-repeat;
-        }
-
-        .hero::after {
-          height: 58%;
-          background:
-            linear-gradient(180deg, transparent 0%, rgba(4, 15, 12, 0.36) 28%, rgba(4, 15, 12, 0.72) 100%);
-        }
-
-        .hero-copy {
-          order: 2;
-          align-self: start;
-          width: calc(100% - 32px);
-          min-width: 0;
-          max-width: none;
-          margin: 0 auto;
-          color: #ffffff;
-        }
-
-        .eyebrow {
-          display: none;
-        }
-
-        .actions,
-        .install-line,
-        .producthunt-badge,
-        .meta {
-          max-width: 100%;
-        }
-
-        :root[data-theme="dark"] .hero,
-        :root[data-theme="system"][data-resolved-theme="dark"] .hero {
-          background:
-            linear-gradient(90deg, rgba(3, 12, 18, 0.44) 0%, rgba(3, 12, 18, 0.18) 52%, rgba(3, 12, 18, 0.05) 100%),
-            linear-gradient(180deg, rgba(5, 12, 15, 0.02) 0%, rgba(5, 12, 15, 0.16) 50%, rgba(4, 8, 10, 0.56) 100%),
-            url("assets/macos-desktop-wallpaper.jpg") 66% top / cover no-repeat;
-        }
-
-        .hero h1 {
-          margin-bottom: 10px;
-          color: #ffffff;
-          font-size: 2.5rem;
-          text-shadow: 0 2px 22px rgba(0, 0, 0, 0.52);
-        }
-
-        h2 {
-          font-size: 2rem;
-        }
-
-        .hero .lead {
-          margin-bottom: 18px;
-          color: rgba(255, 255, 255, 0.92);
-          font-size: 1rem;
-          text-shadow: 0 1px 18px rgba(0, 0, 0, 0.50);
-        }
-
-        .actions {
-          display: grid;
-          grid-template-columns: 1fr;
-          gap: 10px;
-          margin-bottom: 14px;
-        }
-
-        .button {
-          width: 100%;
-          min-height: 48px;
-        }
-
-        .hero .button.primary {
-          border-color: rgba(255, 255, 255, 0.86);
-          background: rgba(255, 255, 255, 0.94);
-          color: #07110d;
-          box-shadow: 0 18px 38px rgba(0, 0, 0, 0.22);
-        }
-
-        .hero .button.secondary {
-          border-color: rgba(255, 255, 255, 0.30);
-          background: rgba(5, 13, 10, 0.22);
-          color: #ffffff;
-          backdrop-filter: blur(16px) saturate(1.1);
-        }
-
-        .hero .install-line {
-          display: flex;
-          width: 100%;
-          border-color: rgba(255, 255, 255, 0.26);
-          background: rgba(8, 18, 14, 0.42);
-          color: #ffffff;
-          backdrop-filter: blur(16px) saturate(1.1);
-        }
-
-        .hero .install-line .install-label {
-          flex: none;
-          border-right: 1px solid rgba(255, 255, 255, 0.26);
-          border-bottom: 0;
-          color: rgba(255, 255, 255, 0.68);
-        }
-
-        .hero .install-line code {
-          overflow: visible;
-          color: #ffffff;
-          font-size: 0.78rem;
-          white-space: normal;
-          overflow-wrap: anywhere;
-        }
-
-        .hero .copy-glyph {
-          border-left-color: rgba(255, 255, 255, 0.26);
-          color: rgba(255, 255, 255, 0.72);
-        }
-
-        .producthunt-badge {
-          justify-content: center;
-        }
-
-        .hero .meta {
-          color: rgba(255, 255, 255, 0.76);
-          text-shadow: 0 1px 18px rgba(0, 0, 0, 0.50);
-        }
-
-        :root[data-theme="dark"] .hero::after,
-        :root[data-theme="system"][data-resolved-theme="dark"] .hero::after {
-          background:
-            linear-gradient(180deg, transparent 0%, rgba(1, 7, 6, 0.48) 26%, rgba(1, 7, 6, 0.84) 100%);
-        }
-
-        :root[data-theme="dark"] .hero .button.primary,
-        :root[data-theme="system"][data-resolved-theme="dark"] .hero .button.primary {
-          border-color: rgba(255, 255, 255, 0.78);
-          background: rgba(243, 249, 245, 0.92);
-          color: #06100c;
-        }
-
-        :root[data-theme="dark"] .hero .button.secondary,
-        :root[data-theme="system"][data-resolved-theme="dark"] .hero .button.secondary,
-        :root[data-theme="dark"] .hero .install-line,
-        :root[data-theme="system"][data-resolved-theme="dark"] .hero .install-line {
-          border-color: rgba(255, 255, 255, 0.22);
-          background: rgba(0, 6, 5, 0.52);
-        }
-
-        .product-visual {
-          order: 1;
-          position: relative;
-          top: auto;
-          right: auto;
-          bottom: auto;
-          width: min(68vw, 300px);
-          margin: 0 clamp(30px, 8vw, 48px) 0 auto;
-        }
-
-        .product-carousel {
-          filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.30));
-        }
-
-        .mac-desktop {
-          height: 100%;
-          min-height: 0;
-        }
-
-        .mac-popover {
-          top: 0;
-          right: 0;
-          width: 100%;
-          transform: none;
-        }
-
-        .provider,
-        .privacy-list li {
-          padding: 15px;
-        }
-
-        .button,
-        .nav-links a {
-          -webkit-tap-highlight-color: transparent;
-        }
-
-        .button:active,
-        .nav-links a:active {
-          transform: translateY(1px);
-        }
-
-        section {
-          padding: 52px 0;
-        }
-      }
-
-      @media (max-width: 360px) {
-        .hero h1 {
-          font-size: 2.2rem;
-        }
-
-        .eyebrow {
-          gap: 7px;
-          font-size: 0.7rem;
-        }
-
-        .lead {
-          font-size: 1rem;
-        }
-
-        .product-visual {
-          width: min(66vw, 250px);
-          margin-right: 24px;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
-        }
-
-        *,
-        *::before,
-        *::after {
-          animation-duration: 1ms !important;
-          animation-iteration-count: 1 !important;
-          transition-duration: 1ms !important;
-        }
-
-        .product-screenshot:first-child {
-          opacity: 1;
-        }
-      }
-    </style>
   </head>
   <body>
     <header class="topbar">
-      <nav class="site-shell nav" aria-label="Primary navigation">
-        <div class="menu-left">
-          <a class="apple-menu" href="#top" aria-label="DeployBar home">&#63743;</a>
-          <a class="brand" href="#top" aria-label="DeployBar home">
-            <span>DeployBar</span>
-          </a>
-          <div class="nav-links">
-            <a href="#install">Install</a>
-            <a href="#providers">Providers</a>
-            <a href="#features">Features</a>
-            <a href="#faq">FAQ</a>
-            <a href="#build">Build</a>
-            <a href="https://github.com/snapre/DeployBar">Source</a>
-          </div>
-        </div>
-        <div class="nav-controls">
-          <div class="menu-status" aria-hidden="true">
-            <span class="mac-status-item">
-              <svg viewBox="0 0 28 18" role="img" aria-label="DeployBar status icon">
-                <defs>
-                  <mask id="deploybar-status-mark">
-                    <rect width="28" height="18" fill="black"></rect>
-                    <circle cx="14" cy="9" r="9" fill="white"></circle>
-                    <path d="M8.7 11 L11 7.5 L13.3 11 L16 7 L19.3 7" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                  </mask>
-                </defs>
-                <rect width="28" height="18" fill="white" mask="url(#deploybar-status-mark)"></rect>
-                <circle cx="20.5" cy="12.5" r="3.5" fill="white"></circle>
-                <circle class="menu-status-dot" cx="20.5" cy="12.5" r="2.5"></circle>
-              </svg>
-            </span>
-            <img class="system-status-icon battery" src="assets/menu-battery.png" alt="" width="82" height="60">
-            <img class="system-status-icon wifi" src="assets/menu-wifi.png" alt="" width="84" height="60">
-            <img class="system-status-icon spotlight" src="assets/menu-spotlight.png" alt="" width="74" height="60">
-            <img class="system-status-icon control-center" src="assets/menu-control-center.png" alt="" width="80" height="60">
-            <time data-menu-clock>Fri May 22 11:28 PM</time>
-          </div>
+      <nav aria-label="Primary">
+        <a class="brand" href="#top"><span class="apple" aria-hidden="true">&#63743;</span>DeployBar</a>
+        <a href="#install">Install</a>
+        <a href="#providers">Providers</a>
+        <a class="wide-link" href="#features">How it works</a>
+        <a class="wide-link" href="#faq">FAQ</a>
+        <a class="wide-link" href="https://github.com/snapre/DeployBar">GitHub</a>
+        <button type="button" class="status-item" aria-label="Toggle DeployBar demo" aria-controls="popover" aria-expanded="true" title="Toggle DeployBar demo">
+          <svg viewBox="0 0 28 18" aria-hidden="true" width="32" height="20">
+            <defs>
+              <mask id="deploybar-status-mark">
+                <rect width="28" height="18" fill="black"></rect>
+                <circle cx="14" cy="9" r="9" fill="white"></circle>
+                <path d="M8.7 11 L11 7.5 L13.3 11 L16 7 L19.3 7" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </mask>
+            </defs>
+            <rect width="28" height="18" fill="white" mask="url(#deploybar-status-mark)"></rect>
+            <circle cx="20.5" cy="12.5" r="3.5" fill="white"></circle>
+            <circle class="menu-status-dot" cx="20.5" cy="12.5" r="2.5"></circle>
+          </svg>
+        </button>
+        <div class="system-tray" aria-hidden="true">
+          <img src="assets/menu-battery.png" alt="" width="19" height="14">
+          <img src="assets/menu-wifi.png" alt="" width="20" height="14">
+          <img src="assets/menu-spotlight.png" alt="" width="17" height="14">
+          <img src="assets/menu-control-center.png" alt="" width="19" height="14">
+          <time></time>
         </div>
       </nav>
     </header>
-
     <main id="top">
-      <section class="site-shell hero" aria-labelledby="hero-title">
+      <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <div class="eyebrow">DeployBar &middot; free and open-source</div>
-          <h1 id="hero-title">Deployment monitoring for your Mac menu bar.</h1>
-          <p class="lead">
-            DeployBar monitors Vercel, Railway, Netlify, Render, Cloudflare, DigitalOcean, Heroku, Fly.io, GitHub, and GitLab from one native macOS app, with alerts when a deployment starts, succeeds, fails, cancels, or disappears.
-          </p>
+          <div class="wordmark"><img src="assets/deploybar-logo-dark.svg" alt="" width="42" height="42">DeployBar</div>
+          <h1 id="hero-title">Push your code.<br>Close the tabs.</h1>
+          <p class="lead">Track deployments across <a href="#providers">11 providers</a> from your Mac menu bar. Get notified when a deploy ships or fails.</p>
           <div class="actions">
-            <a class="button primary" href="#install">Install with Homebrew</a>
-            <a class="button secondary" href="https://github.com/snapre/DeployBar/releases/latest">Download release</a>
+            <a class="button download" href="https://github.com/snapre/DeployBar/releases/download/v0.1.33/DeployBar-0.1.33-macOS.zip"><span aria-hidden="true" class="apple">&#63743;</span>Download for Mac</a>
+            <button type="button" class="button copy" data-copy="command" aria-label="Copy Homebrew command" title="brew install --cask snapre/tap/deploybar">
+              <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect x="8" y="8" width="10" height="10" rx="2" stroke="currentColor" stroke-width="2"></rect><path d="M6 14H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+              <span>Copy Homebrew command</span>
+            </button>
+            <button type="button" class="button share" data-copy="link" aria-label="Copy site link">
+              <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect x="8" y="8" width="10" height="10" rx="2" stroke="currentColor" stroke-width="2"></rect><path d="M6 14H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+              <span>Copy site link</span>
+            </button>
+            <p class="feedback" role="status"></p>
           </div>
-          <button
-            class="install-line"
-            type="button"
-            data-copy-command="brew install --cask snapre/tap/deploybar"
-            aria-label="Copy Homebrew install command"
-            title="Copy command"
-          >
-            <span class="install-label">Install</span>
-            <code>brew install --cask snapre/tap/deploybar</code>
-            <span class="copy-glyph" aria-hidden="true">
-              <svg class="copy-box" data-copy-icon viewBox="0 0 24 24" fill="none">
-                <rect x="8" y="8" width="10" height="10" rx="2" stroke="currentColor" stroke-width="2"></rect>
-                <path d="M6 14H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
-              </svg>
-              <svg class="copy-check" data-copy-success viewBox="0 0 24 24" fill="none" hidden>
-                <path d="M5 12.5l4.2 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
-              </svg>
-            </span>
-          </button>
-          <a class="producthunt-badge" href="https://www.producthunt.com/products/deploybar?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-deploybar" target="_blank" rel="noopener noreferrer" aria-label="Find DeployBar on Product Hunt">
-            <img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1159783&amp;theme=light&amp;t=1780306741230" alt="DeployBar - Monitor cloud deploys from your Mac menu bar | Product Hunt" width="250" height="54" loading="lazy" decoding="async">
-          </a>
-          <p class="meta">Free and open source &middot; signed and notarized &middot; Homebrew Cask &middot; no DeployBar backend</p>
+          <p class="requirements">Free &amp; open source · macOS 13+ · Apple silicon &amp; Intel</p>
+          <p class="sample">Try it with sample data. No API token needed to preview.</p>
         </div>
 
-        <div class="product-visual">
-          <div class="mac-desktop" aria-label="DeployBar running from the macOS menu bar">
-            <div class="mac-popover">
-              <div class="product-carousel" aria-label="DeployBar provider previews">
-                <picture class="product-screenshot">
-                  <source srcset="assets/deploybar-provider-preview-1-dark.png" media="(prefers-color-scheme: dark)">
-                  <img
-                    src="assets/deploybar-provider-preview-1.png"
-                    alt="DeployBar popover preview with mocked Vercel, Railway, and GitHub deployment rows."
-                    width="840"
-                    height="1572"
-                    decoding="async"
-                    fetchpriority="high"
-                  >
-                </picture>
-                <picture class="product-screenshot">
-                  <source srcset="assets/deploybar-provider-preview-2-dark.png" media="(prefers-color-scheme: dark)">
-                  <img
-                    src="assets/deploybar-provider-preview-2.png"
-                    alt="DeployBar popover preview with mocked Netlify, Render, and Cloudflare Pages deployment rows."
-                    width="840"
-                    height="1572"
-                    loading="lazy"
-                    decoding="async"
-                  >
-                </picture>
-                <picture class="product-screenshot">
-                  <source srcset="assets/deploybar-provider-preview-3-dark.png" media="(prefers-color-scheme: dark)">
-                  <img
-                    src="assets/deploybar-provider-preview-3.png"
-                    alt="DeployBar popover preview with mocked DigitalOcean, Heroku, and GitLab deployment rows."
-                    width="840"
-                    height="1572"
-                    loading="lazy"
-                    decoding="async"
-                  >
-                </picture>
-                <div class="product-carousel-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="demo" role="region" aria-label="Interactive demo with sample deployments">
+          <div id="popover">
+            <div class="app-head">
+              <span class="app-mark"><img src="assets/deploybar-logo-dark.svg" alt="" width="30" height="30"></span>
+              <div><strong>DeployBar</strong><small>Updated just now</small></div>
+              <button type="button" class="play" aria-controls="demo-output">Play demo</button>
+            </div>
+            <div id="demo-output">
+              <div class="summary">
+                <strong id="headline">1 deploying</strong>
+                <div class="counts">
+                  <span><b id="active">1</b> Active</span>
+                  <span><b id="waiting">0</b> Waiting</span>
+                  <span><b id="attention">0</b> Attention</span>
+                  <span><b>0</b> Issues</span>
+                </div>
+              </div>
+              <div class="group-name" id="group-name">In progress</div>
+              <div class="deploy primary-row">
+                <img src="assets/provider-vercel.svg" alt="Vercel" width="24" height="24">
+                <strong>dashboard-web</strong><b class="badge" id="build-status">Building</b>
+                <small>Production · main · <code>9f42ac1</code></small>
+                <small id="detail">Ship usage overview by mira</small>
+              </div>
+              <div class="group-name" id="healthy">Healthy</div>
+              <div class="deploy">
+                <img src="assets/provider-railway.svg" alt="Railway" width="24" height="24">
+                <strong>control-plane</strong><b class="badge">Success</b>
+                <small>Production · main · <code>3b7a14d</code></small>
+                <small>Rotate worker health checks by alex</small>
+              </div>
+              <div class="deploy">
+                <img src="assets/provider-github.svg" alt="GitHub" width="24" height="24">
+                <strong>snapre/deploybar</strong><b class="badge">Success</b>
+                <small>Release · main · <code>88b62ca</code></small>
+                <small>Publish notarized macOS build by snapre</small>
               </div>
             </div>
+            <div class="demo-controls" role="group" aria-label="Preview a deployment status">
+              <button type="button" data-state="building" aria-pressed="true">Building</button>
+              <button type="button" data-state="failed" aria-pressed="false">Failed</button>
+              <button type="button" data-state="ready" aria-pressed="false">Ready</button>
+            </div>
           </div>
-        </div>
-      </section>
-
-      <section id="providers" class="site-shell" aria-labelledby="providers-title">
-        <div class="section-heading">
-          <h2 id="providers-title">Monitor Vercel, Railway, Netlify, and more in one menu bar.</h2>
-          <p>
-            Track deployment status across eleven cloud and source-control providers. Every provider is normalized into the same clean snapshot so you can stop bouncing between dashboards and focus on the deploys that need attention.
-          </p>
-        </div>
-        <div class="provider-grid">
-          <div class="provider">
-            <div class="provider-heading">
-              <span class="provider-icon-frame"><span class="provider-icon" style="--brand: var(--brand-vercel); --icon: url('assets/provider-vercel.svg');" aria-hidden="true"></span></span>
-              <strong>Vercel</strong>
-            </div>
-            <span class="provider-description">Project, branch, environment, team, and recent deployment discovery.</span>
-          </div>
-          <div class="provider">
-            <div class="provider-heading">
-              <span class="provider-icon-frame"><span class="provider-icon" style="--brand: var(--brand-railway); --icon: url('assets/provider-railway.svg');" aria-hidden="true"></span></span>
-              <strong>Railway</strong>
-            </div>
-            <span class="provider-description">GraphQL-backed deployment polling for projects, services, and environments.</span>
-          </div>
-          <div class="provider">
-            <div class="provider-heading">
-              <span class="provider-icon-frame"><span class="provider-icon" style="--brand: var(--brand-netlify); --icon: url('assets/provider-netlify.svg');" aria-hidden="true"></span></span>
-              <strong>Netlify</strong>
-            </div>
-            <span class="provider-description">Site deploys with optional context and branch filtering.</span>
-          </div>
-          <div class="provider">
-            <div class="provider-heading">
-              <span class="provider-icon-frame"><span class="provider-icon" style="--brand: var(--brand-render); --icon: url('assets/provider-render.svg');" aria-hidden="true"></span></span>
-              <strong>Render</strong>
-            </div>
-            <span class="provider-description">Service deployment status from the Render REST API.</span>
-          </div>
-          <div class="provider">
-            <div class="provider-heading">
-              <span class="provider-icon-frame"><span class="provider-icon" style="--brand: var(--brand-cloudflare); --icon: url('assets/provider-cloudflarepages.svg');" aria-hidden="true"></span></span>
-              <strong>Cloudflare Pages</strong>
-            </div>
-            <span class="provider-description">Pages projects and deployments by account and project name.</span>
-          </div>
-          <div class="provider">
-            <div class="provider-heading">
-              <span class="provider-icon-frame"><span class="provider-icon" style="--brand: var(--brand-cloudflare); --icon: url('assets/provider-cloudflareworkers.svg');" aria-hidden="true"></span></span>
-              <strong>Cloudflare Workers</strong>
-            </div>
-            <span class="provider-description">Workers Builds status with direct deployment fallback for Wrangler releases.</span>
-          </div>
-          <div class="provider">
-            <div class="provider-heading">
-              <span class="provider-icon-frame"><span class="provider-icon" style="--brand: var(--brand-digitalocean); --icon: url('assets/provider-digitalocean.svg');" aria-hidden="true"></span></span>
-              <strong>DigitalOcean</strong>
-            </div>
-            <span class="provider-description">App Platform deployments across accessible apps.</span>
-          </div>
-          <div class="provider">
-            <div class="provider-heading">
-              <span class="provider-icon-frame"><span class="provider-icon" style="--brand: var(--brand-heroku); --icon: url('assets/provider-heroku.svg');" aria-hidden="true"></span></span>
-              <strong>Heroku</strong>
-            </div>
-            <span class="provider-description">Release activity mapped into the same deployment timeline.</span>
-          </div>
-          <div class="provider">
-            <div class="provider-heading">
-              <span class="provider-icon-frame"><span class="provider-icon" style="--brand: var(--brand-flyio); --icon: url('assets/provider-flyio.svg');" aria-hidden="true"></span></span>
-              <strong>Fly.io</strong>
-            </div>
-            <span class="provider-description">App releases polled from the Fly.io GraphQL API.</span>
-          </div>
-          <div class="provider">
-            <div class="provider-heading">
-              <span class="provider-icon-frame"><span class="provider-icon" style="--brand: var(--brand-github); --icon: url('assets/provider-github.svg');" aria-hidden="true"></span></span>
-              <strong>GitHub</strong>
-            </div>
-            <span class="provider-description">Repository deployments plus the latest status from each deployment.</span>
-          </div>
-          <div class="provider">
-            <div class="provider-heading">
-              <span class="provider-icon-frame"><span class="provider-icon" style="--brand: var(--brand-gitlab); --icon: url('assets/provider-gitlab.svg');" aria-hidden="true"></span></span>
-              <strong>GitLab</strong>
-            </div>
-            <span class="provider-description">Project deployments for GitLab.com and self-managed instances.</span>
-          </div>
-        </div>
-      </section>
-
-      <section id="features" class="feature-band" aria-labelledby="features-title">
-        <div class="site-shell">
-          <div class="section-heading">
-            <h2 id="features-title">A native macOS deployment monitor, built to stay quiet.</h2>
-            <p>
-              Keep the deploy loop visible without making it your main task. DeployBar stays native, local, and small enough for repeated shipping days.
-            </p>
-          </div>
-          <div class="feature-grid">
-            <div class="feature">
-              <h3>Focused snapshots</h3>
-              <p>Active, waiting, failed, and healthy deployments roll up into one readable menu bar state.</p>
-            </div>
-            <div class="feature">
-              <h3>Native notifications</h3>
-              <p>macOS alerts fire when deployments start, become ready, fail, cancel, or disappear.</p>
-            </div>
-            <div class="feature">
-              <h3>Credential isolation</h3>
-              <p>Provider tokens stay in Keychain while non-secret settings remain local JSON.</p>
-            </div>
-            <div class="feature">
-              <h3>Provider diagnostics</h3>
-              <p>Refresh issues, stale data, and authentication failures surface without leaking secrets.</p>
+          <button type="button" class="reopen" aria-controls="popover" hidden>Open DeployBar demo</button>
+          <div class="event" aria-live="off" aria-atomic="true">
+            <div class="terminal"><code>git push origin main</code></div>
+            <div class="notice" hidden>
+              <img src="assets/deploybar-logo-dark.svg" width="40" height="40" alt="DeployBar">
+              <strong></strong><small>now</small><span></span>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="install" class="site-shell" aria-labelledby="install-title">
-        <div class="build-panel">
+      <section class="shell" id="providers" aria-labelledby="provider-title">
+        <h2 id="provider-title">One menu bar for your stack.</h2>
+        <p>Choose a provider to see what you’ll need to connect it.</p>
+        <div class="directory">
+          <nav aria-label="Provider setup guides">
+            <a href="#provider-vercel"><img src="assets/provider-vercel.svg" alt="" width="24" height="24">Vercel</a>
+            <a href="#provider-railway"><img src="assets/provider-railway.svg" alt="" width="24" height="24">Railway</a>
+            <a href="#provider-netlify"><img src="assets/provider-netlify.svg" alt="" width="24" height="24">Netlify</a>
+            <a href="#provider-render"><img src="assets/provider-render.svg" alt="" width="24" height="24">Render</a>
+            <a href="#provider-cloudflare-pages"><img src="assets/provider-cloudflarepages.svg" alt="" width="24" height="24">Cloudflare Pages</a>
+            <a href="#provider-cloudflare-workers"><img src="assets/provider-cloudflareworkers.svg" alt="" width="24" height="24">Cloudflare Workers</a>
+            <a href="#provider-digitalocean"><img src="assets/provider-digitalocean.svg" alt="" width="24" height="24">DigitalOcean</a>
+            <a href="#provider-heroku"><img src="assets/provider-heroku.svg" alt="" width="24" height="24">Heroku</a>
+            <a href="#provider-flyio"><img src="assets/provider-flyio.svg" alt="" width="24" height="24">Fly.io</a>
+            <a href="#provider-github"><img src="assets/provider-github.svg" alt="" width="24" height="24">GitHub</a>
+            <a href="#provider-gitlab"><img src="assets/provider-gitlab.svg" alt="" width="24" height="24">GitLab</a>
+          </nav>
+          <div class="guides" aria-live="polite">
+            <article id="provider-vercel">
+              <h3>Connect Vercel</h3>
+              <p>Click Get Token to create a Vercel access token, then use Paste &amp; Discover in DeployBar.</p>
+              <p>Watch recent deployments across projects or filter by project, environment, or branch. For team projects, enter the team ID or slug.</p>
+              <a href="https://github.com/snapre/DeployBar/blob/main/README.md#vercel">Vercel setup notes</a>
+            </article>
+            <article id="provider-railway">
+              <h3>Connect Railway</h3>
+              <p>Select Account / Workspace and use Paste &amp; Discover with a Railway account or workspace token.</p>
+              <p>Choose a service and environment to monitor. If you use a project token, select Project first and enter the service ID if discovery misses it.</p>
+              <a href="https://github.com/snapre/DeployBar/blob/main/README.md#railway">Railway setup notes</a>
+            </article>
+            <article id="provider-netlify">
+              <h3>Connect Netlify</h3>
+              <p>Click Get Token to create a Netlify personal access token, then use Paste &amp; Discover to list your sites.</p>
+              <p>Choose a site to follow its deploys or leave the filter blank to watch all sites the token can access.</p>
+              <a href="https://github.com/snapre/DeployBar/blob/main/README.md#netlify">Netlify setup notes</a>
+            </article>
+            <article id="provider-render">
+              <h3>Connect Render</h3>
+              <p>Click Get Token to create an API key in Render account settings. Use Paste &amp; Discover to list your services.</p>
+              <p>Select a service to track its deployments or leave the filter blank to watch all accessible services.</p>
+              <a href="https://github.com/snapre/DeployBar/blob/main/README.md#render">Render setup notes</a>
+            </article>
+            <article id="provider-cloudflare-pages">
+              <h3>Connect Cloudflare Pages</h3>
+              <p>Click Create Pages Token and grant Pages Read and Memberships Read. Use Paste &amp; Find Pages to discover accounts and projects.</p>
+              <p>Select an account or enter its ID manually. Choose one Pages project or monitor all projects in that account.</p>
+              <a href="https://github.com/snapre/DeployBar/blob/main/README.md#cloudflare-pages">Cloudflare Pages setup notes</a>
+            </article>
+            <article id="provider-cloudflare-workers">
+              <h3>Connect Cloudflare Workers</h3>
+              <p>Click Create Workers Token and grant Workers Scripts Read, Workers CI Read, and Memberships Read. Use Paste &amp; Find Workers.</p>
+              <p>Select an account or enter its ID. Choose a Worker or watch them all. DeployBar tracks Workers Builds and falls back to deployment history for direct Wrangler releases.</p>
+              <a href="https://github.com/snapre/DeployBar/blob/main/README.md#cloudflare-workers">Cloudflare Workers setup notes</a>
+            </article>
+            <article id="provider-digitalocean">
+              <h3>Connect DigitalOcean</h3>
+              <p>Click Get Token to create a DigitalOcean personal access token with access to your App Platform apps. Use Paste &amp; Discover.</p>
+              <p>Choose one app to track its deployments or leave the filter blank to watch all accessible App Platform apps.</p>
+              <a href="https://github.com/snapre/DeployBar/blob/main/README.md#digitalocean-app-platform">DigitalOcean setup notes</a>
+            </article>
+            <article id="provider-heroku">
+              <h3>Connect Heroku</h3>
+              <p>Click Get Token to open Heroku account settings. For accounts without SSO, copy the API key and use Paste &amp; Discover.</p>
+              <p>Watch one app or all accessible apps. Heroku releases can include configuration and add-on changes as well as code deployments.</p>
+              <a href="https://github.com/snapre/DeployBar/blob/main/README.md#heroku">Heroku setup notes</a>
+            </article>
+            <article id="provider-flyio">
+              <h3>Connect Fly.io</h3>
+              <p>Run <code>fly tokens create readonly</code> in Terminal. Copy the FlyV1 token and use Paste &amp; Discover in DeployBar.</p>
+              <p>Choose a Fly app to track its releases or leave the filter blank to watch all apps the token can access.</p>
+              <a href="https://github.com/snapre/DeployBar/blob/main/README.md#flyio">Fly.io setup notes</a>
+            </article>
+            <article id="provider-github">
+              <h3>Connect GitHub</h3>
+              <p>Click Create Read Token and grant read access to Deployments for the repositories you want to watch. Use Paste &amp; Discover.</p>
+              <p>Select at least one repository or enter <code>owner/repo</code>. DeployBar tracks GitHub Deployments and their latest statuses. You can filter by environment.</p>
+              <a href="https://github.com/snapre/DeployBar/blob/main/README.md#github-deployments">GitHub setup notes</a>
+            </article>
+            <article id="provider-gitlab">
+              <h3>Connect GitLab</h3>
+              <p>For self-managed GitLab, enter your API base URL first. Click Create Read Token, grant <code>read_api</code>, then use Paste &amp; Discover.</p>
+              <p>Select at least one project or enter its numeric ID. You can filter deployments by environment on GitLab.com and self-managed instances.</p>
+              <a href="https://github.com/snapre/DeployBar/blob/main/README.md#gitlab-deployments">GitLab setup notes</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="band">
+        <div class="shell split">
+          <div class="window">
+            <picture>
+              <source srcset="assets/deploybar-provider-preview-1-dark.png" media="(prefers-color-scheme: dark)">
+              <img src="assets/deploybar-provider-preview-1.png" width="840" height="1572" loading="lazy" decoding="async" alt="DeployBar showing successful Vercel, Railway and GitHub deployments together.">
+            </picture>
+          </div>
           <div>
-            <div class="section-heading">
-              <h2 id="install-title">Install DeployBar with Homebrew.</h2>
-              <p>
-                The recommended launch install is the signed and notarized Homebrew Cask. You can also download the release zip directly from GitHub.
-              </p>
-            </div>
-            <div class="actions">
-              <a class="button primary" href="https://github.com/snapre/homebrew-tap">Homebrew tap</a>
-              <a class="button secondary" href="https://github.com/snapre/DeployBar/releases/latest">Download latest release</a>
-            </div>
-            <ul class="privacy-list" aria-label="Release details">
-              <li>Install with <code>brew install --cask snapre/tap/deploybar</code>.</li>
-              <li>Direct release installs use the latest GitHub Release zip.</li>
-              <li>Signed with Developer ID and accepted by Apple notarization.</li>
-            </ul>
-          </div>
-          <div class="command-box" aria-label="Install commands">
-            <header aria-hidden="true"><span></span><span></span><span></span></header>
-            <pre><code># Homebrew
-brew install --cask snapre/tap/deploybar
-
-# Direct release
-open https://github.com/snapre/DeployBar/releases/latest</code></pre>
+            <h2>From install to first deploy.</h2>
+            <ol>
+              <li><h3>Open DeployBar on your Mac</h3>
+                <p>Click the menu bar icon to explore sample deployments. Allow notifications to get updates while you work.</p></li>
+              <li><h3>Connect your provider</h3>
+                <p>Open Settings → Providers and choose a service. Add your token, choose what to watch, then click Connect.</p></li>
+              <li><h3>Push a change and get back to work</h3>
+                <p>The menu bar shows when a build is running. Failures move to the top. Click a deployment to open its provider page when available.</p></li>
+            </ol>
           </div>
         </div>
       </section>
 
-      <section id="faq" class="feature-band" aria-labelledby="faq-title">
-        <div class="site-shell">
-          <div class="section-heading">
-            <h2 id="faq-title">DeployBar questions, answered.</h2>
-            <p>Quick facts about supported deployment providers, installation, privacy, and how the macOS menu bar monitor works.</p>
+      <div class="shell split info">
+        <section id="build">
+          <h2>Your keys stay in Keychain.</h2>
+          <p>Your Mac talks directly to the providers you connect. DeployBar stores tokens in macOS Keychain and keeps settings on your Mac.</p>
+          <p>No DeployBar account, hosted sync, or telemetry. The app is signed, notarized, and open source.</p>
+          <div class="links">
+            <a href="https://github.com/snapre/DeployBar/blob/main/PRIVACY.md">Read the privacy policy</a>
+            <a href="https://github.com/snapre/DeployBar#development">Build from source</a>
           </div>
-          <div class="faq-grid">
-            <article class="faq-item">
-              <h3>What is DeployBar?</h3>
-              <p>DeployBar is a native macOS 13+ menu bar app that monitors cloud deployment status and sends alerts when deployments start, succeed, fail, cancel, or disappear.</p>
-            </article>
-            <article class="faq-item">
-              <h3>Which deployment providers does DeployBar monitor?</h3>
-              <p>Vercel, Railway, Netlify, Render, Cloudflare Pages, Cloudflare Workers, DigitalOcean App Platform, Heroku, Fly.io, GitHub Deployments, and GitLab Deployments.</p>
-            </article>
-            <article class="faq-item">
-              <h3>Can DeployBar monitor multiple deployment providers at once?</h3>
-              <p>Yes. DeployBar normalizes deployments from multiple configured providers and accounts into one menu bar status and one compact popover.</p>
-            </article>
-            <article class="faq-item">
-              <h3>Where does DeployBar store provider API tokens?</h3>
-              <p>Provider tokens stay in macOS Keychain. Non-secret settings stay in a local JSON file, and DeployBar has no hosted credential sync.</p>
-            </article>
-            <article class="faq-item">
-              <h3>Is DeployBar free and open source?</h3>
-              <p>Yes. DeployBar is free and open source under the MIT License, with its complete source code available on GitHub.</p>
-            </article>
-            <article class="faq-item">
-              <h3>How do I install DeployBar on macOS?</h3>
-              <p>Install the signed and notarized app with <code>brew install --cask snapre/tap/deploybar</code>, or download the latest release from GitHub.</p>
-            </article>
-          </div>
-        </div>
-      </section>
+        </section>
+        <section id="faq">
+          <h2>Questions, answered.</h2>
+          <details>
+            <summary>Can I try DeployBar before connecting an account?</summary>
+            <p>Yes. The app opens with sample deployments, so you can explore the menu bar without an API token. Sample data turns off when you connect your first provider.</p>
+          </details>
+          <details>
+            <summary>How often does DeployBar check for changes?</summary>
+            <p>By default, once a minute. When DeployBar detects a queued or active deployment, it checks every 10 seconds. You can change the interval or switch to manual refresh in Settings. Repeated errors slow polling down.</p>
+          </details>
+          <details>
+            <summary>Will I get alerts while my Mac is asleep?</summary>
+            <p>Automatic checks pause while your Mac is locked, the display is asleep, or the Mac is sleeping. With automatic refresh enabled, DeployBar checks again when you return.</p>
+          </details>
+          <details>
+            <summary>Can I watch just production?</summary>
+            <p>Yes, on providers that support environment filters. For example, choose your Vercel project and set the target to Production, or select the production service and environment on Railway.</p>
+          </details>
+          <details>
+            <summary>Does DeployBar track every GitHub Actions run?</summary>
+            <p>DeployBar reads GitHub Deployments and their statuses. A workflow appears when it creates a deployment record. An ordinary test run without a deployment won’t appear.</p>
+          </details>
+          <details>
+            <summary>How do I remove a token?</summary>
+            <p>Open Settings → Providers and remove the account from the Accounts list. This deletes its saved token from Keychain. To revoke the token itself, use the provider’s own settings.</p>
+          </details>
+          <details>
+            <summary>Which Macs are supported?</summary>
+            <p>DeployBar runs on macOS 13 Ventura or later, on both Apple silicon and Intel Macs. It’s free and open source under the MIT license.</p>
+          </details>
+        </section>
+      </div>
 
-      <section id="build" class="site-shell" aria-labelledby="build-title">
-        <div class="build-panel">
+      <section id="install">
+        <div class="shell split">
           <div>
-            <div class="section-heading">
-              <h2 id="build-title">Local-first deployment monitoring by design.</h2>
-              <p>
-                DeployBar is a Swift Package with a native SwiftUI and AppKit shell. No Electron runtime, no backend account, no telemetry, and no hosted credential sync.
-              </p>
-            </div>
-            <ul class="privacy-list" aria-label="Privacy and permissions">
-              <li>Tokens are stored only in Keychain under the DeployBar token service.</li>
-              <li>Settings are kept under Application Support as local JSON.</li>
-              <li>The app requests notification permission, not Full Disk Access, Accessibility, or Screen Recording.</li>
-              <li>You can build the open-source launch from source with Swift 6 and the included package script.</li>
-            </ul>
+            <h2>Get DeployBar for Mac.</h2>
+            <p>Free for macOS 13 and later. Apple silicon and Intel.</p>
+            <a class="button download" href="https://github.com/snapre/DeployBar/releases/download/v0.1.33/DeployBar-0.1.33-macOS.zip"><span aria-hidden="true" class="apple">&#63743;</span>Download for Mac</a>
+            <a class="release" href="https://github.com/snapre/DeployBar/releases/latest">Release notes</a>
+            <p class="hint">Unzip the download and drag DeployBar to Applications.</p>
           </div>
-          <div class="command-box" aria-label="Terminal commands">
-            <header aria-hidden="true"><span></span><span></span><span></span></header>
-            <pre><code>git clone https://github.com/snapre/DeployBar.git
-cd DeployBar
-swift test
-./Scripts/package_app.sh
-open .build/DeployBar.app</code></pre>
+          <div class="brew">
+            <h3>Install with Homebrew</h3>
+            <div class="command">
+              <code id="command">brew install --cask snapre/tap/deploybar</code>
+              <button type="button" data-copy="command" aria-label="Copy Homebrew install command">
+                <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect x="8" y="8" width="10" height="10" rx="2" stroke="currentColor" stroke-width="2"></rect><path d="M6 14H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+                <span>Copy</span>
+              </button>
+            </div>
+            <p class="feedback" role="status"></p>
+            <p class="hint">Run the command in Terminal, then open DeployBar.</p>
           </div>
         </div>
       </section>
     </main>
-
-    <footer class="site-footer">
-      <div class="site-shell">
-        <span>DeployBar is MIT licensed and inspired by the product shape and provider architecture ideas in CodexBar. Provider logos via Simple Icons; trademarks belong to their owners.</span>
-        <div class="footer-links">
-          <a href="https://github.com/snapre/DeployBar">GitHub</a>
-          <a href="https://github.com/snapre/DeployBar/blob/main/LICENSE">MIT License</a>
-          <a href="https://github.com/snapre/DeployBar/blob/main/PRIVACY.md">Privacy</a>
-          <a href="https://github.com/snapre/DeployBar/blob/main/SECURITY.md">Security</a>
-          <a href="https://github.com/steipete/CodexBar">CodexBar</a>
-          <a href="https://github.com/simple-icons/simple-icons">Simple Icons</a>
-          <a href="https://github.com/snapre/DeployBar/blob/main/README.md">Docs</a>
-        </div>
+    <footer class="shell">
+      <div class="links">
+        <a href="https://github.com/snapre/DeployBar">GitHub</a>
+        <a href="https://github.com/snapre/DeployBar/blob/main/LICENSE">MIT License</a>
+        <a href="https://github.com/snapre/DeployBar/blob/main/PRIVACY.md">Privacy</a>
+        <a href="https://github.com/snapre/DeployBar/blob/main/SECURITY.md">Security</a>
+        <a href="https://github.com/snapre/DeployBar/blob/main/README.md">Docs</a>
+        <a href="https://www.producthunt.com/products/deploybar">Product Hunt</a>
       </div>
+      <small>Inspired by <a href="https://github.com/steipete/CodexBar">CodexBar</a>. Logos via <a href="https://simpleicons.org/">Simple Icons</a>. Trademarks belong to their owners.</small>
     </footer>
-    <script>
-      (() => {
-        const root = document.documentElement;
-        const themeMeta = document.querySelector('meta[name="theme-color"]');
-        const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
-        const menuClock = document.querySelector("[data-menu-clock]");
-        const copyCommands = document.querySelectorAll("[data-copy-command]");
-        const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-        const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-        let copyResetTimer;
-
-        const applySystemTheme = () => {
-          root.dataset.theme = "system";
-          root.dataset.resolvedTheme = systemTheme.matches ? "dark" : "light";
-          if (themeMeta) {
-            themeMeta.setAttribute("content", root.dataset.resolvedTheme === "dark" ? "#0b0f0d" : "#f5f7f0");
-          }
-        };
-
-        const updateMenuClock = () => {
-          if (!menuClock) {
-            return;
-          }
-          const now = new Date();
-          const month = months[now.getMonth()];
-          const day = now.getDate();
-          const weekday = weekdays[now.getDay()];
-          const hours = now.getHours();
-          const displayHours = hours % 12 || 12;
-          const minutes = String(now.getMinutes()).padStart(2, "0");
-          const meridiem = hours >= 12 ? "PM" : "AM";
-          menuClock.textContent = `${weekday} ${month} ${day} ${displayHours}:${minutes} ${meridiem}`;
-          menuClock.dateTime = now.toISOString();
-        };
-
-        const writeClipboardFallback = (text) => {
-          const textarea = document.createElement("textarea");
-          textarea.value = text;
-          textarea.setAttribute("readonly", "");
-          textarea.style.position = "fixed";
-          textarea.style.inset = "0 auto auto 0";
-          textarea.style.opacity = "0";
-          document.body.appendChild(textarea);
-          textarea.select();
-          const copied = document.execCommand("copy");
-          textarea.remove();
-          if (!copied) {
-            throw new Error("Copy command was not accepted.");
-          }
-        };
-
-        const copyText = async (text) => {
-          if (navigator.clipboard && window.isSecureContext) {
-            try {
-              await navigator.clipboard.writeText(text);
-              return;
-            } catch {
-              // Fall back for browsers that expose Clipboard API but deny writes.
-            }
-          }
-          writeClipboardFallback(text);
-        };
-
-        const showCopiedState = (button) => {
-          const copyIcon = button.querySelector("[data-copy-icon]");
-          const copySuccess = button.querySelector("[data-copy-success]");
-          window.clearTimeout(copyResetTimer);
-          if (copyIcon) {
-            copyIcon.setAttribute("hidden", "");
-          }
-          if (copySuccess) {
-            copySuccess.removeAttribute("hidden");
-          }
-          button.dataset.copied = "true";
-          button.setAttribute("aria-label", "Copied Homebrew install command");
-          button.setAttribute("title", "Copied");
-          copyResetTimer = window.setTimeout(() => {
-            if (copyIcon) {
-              copyIcon.removeAttribute("hidden");
-            }
-            if (copySuccess) {
-              copySuccess.setAttribute("hidden", "");
-            }
-            button.dataset.copied = "false";
-            button.setAttribute("aria-label", "Copy Homebrew install command");
-            button.setAttribute("title", "Copy command");
-          }, 1600);
-        };
-
-        copyCommands.forEach((button) => {
-          button.addEventListener("click", async () => {
-            const command = button.dataset.copyCommand;
-            if (!command) {
-              return;
-            }
-            try {
-              await copyText(command);
-              showCopiedState(button);
-            } catch {
-              button.setAttribute("title", command);
-            }
-          });
-        });
-
-        if (typeof systemTheme.addEventListener === "function") {
-          systemTheme.addEventListener("change", applySystemTheme);
-        } else if (typeof systemTheme.addListener === "function") {
-          systemTheme.addListener(applySystemTheme);
-        }
-
-        applySystemTheme();
-        updateMenuClock();
-        window.setInterval(updateMenuClock, 30_000);
-      })();
-    </script>
   </body>
 </html>

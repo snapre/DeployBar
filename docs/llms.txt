@@ -9,7 +9,7 @@ License: MIT
 
 ## What DeployBar does
 
-DeployBar replaces repeatedly checking cloud deployment dashboards with one native macOS menu bar status. It sends native notifications when a deployment starts, succeeds, fails, cancels, or disappears.
+DeployBar replaces repeatedly checking cloud deployment dashboards with one native macOS menu bar status. It sends native notifications when a deployment starts, succeeds, fails, or is canceled.
 
 ## Supported deployment providers
 
@@ -31,7 +31,9 @@ Install the signed and Apple-notarized Homebrew Cask:
 
 `brew install --cask snapre/tap/deploybar`
 
-DeployBar requires macOS 13 or later.
+DeployBar requires macOS 13 or later on Apple silicon or Intel. The app starts with sample data so you can preview it without an API token.
+
+Provider setup guides: https://deploy.bar/#providers
 
 ## Privacy and architecture
 
