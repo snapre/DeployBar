@@ -33,6 +33,9 @@ jobs:
           ref: ${{ github.event_name == 'workflow_run' && github.event.repository.default_branch || github.sha }}
           persist-credentials: false
 
+      - name: Check website actions
+        run: node --test Tests/Website/install.test.js
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
@@ -68,12 +71,13 @@ jobs:
               print("::warning::No matching macOS ZIP. Keeping the checked-in download links.")
               sys.exit(0)
 
-          index = Path("_site/index.html")
           pattern = re.escape(base) + rf'v({version})/DeployBar-\1-macOS\.zip(?=")'
-          html, count = re.subn(pattern, url, index.read_text())
-          if not count:
-              sys.exit("No versioned DeployBar download links found in _site/index.html")
-          index.write_text(html)
+          for index in Path("_site").rglob("index.html"):
+              source = index.read_text()
+              html, count = re.subn(pattern, url, source)
+              if not count:
+                  sys.exit(f"Missing versioned DeployBar download links in {index}")
+              index.write_text(html)
           PY
 
       - name: Upload artifact

@@ -35,6 +35,10 @@ DeployBar requires macOS 13 or later on Apple silicon or Intel. The app starts w
 
 Provider setup guides: https://deploy.bar/#providers
 
+- [Vercel deployment notifications](https://deploy.bar/vercel/): Filter production deployments, previews, and branches.
+- [Railway deployment alerts](https://deploy.bar/railway/): Monitor a service in a specific environment and troubleshoot project tokens.
+- [Cloudflare Pages and Workers](https://deploy.bar/cloudflare/): Connect Pages and Workers separately and distinguish Workers Builds from direct Wrangler deployments.
+
 ## Privacy and architecture
 
 - Provider API tokens stay in macOS Keychain.

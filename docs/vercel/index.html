@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vercel Deployment Notifications for Mac | DeployBar</title>
+    <meta name="description" content="Get Vercel deployment notifications in your Mac menu bar. Follow production releases, check preview builds, and filter by project or branch with DeployBar.">
+    <meta name="theme-color" content="#175677">
+    <link rel="canonical" href="https://deploy.bar/vercel/">
+    <link rel="icon" href="../assets/deploybar-icon.png">
+    <link rel="preload" as="image" href="../assets/macos-desktop-wallpaper.jpg" fetchpriority="high">
+    <link rel="stylesheet" href="../site.css">
+    <link rel="stylesheet" href="../guides.css">
+    <script src="../install.js" defer></script>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="DeployBar">
+    <meta property="og:title" content="Vercel Deployment Notifications for Mac | DeployBar">
+    <meta property="og:description" content="Get Vercel deployment notifications in your Mac menu bar. Follow production releases, check preview builds, and filter by project or branch with DeployBar.">
+    <meta property="og:url" content="https://deploy.bar/vercel/">
+    <meta property="og:image" content="https://deploy.bar/assets/deploybar-share.jpg">
+    <meta property="og:image:alt" content="DeployBar monitoring cloud deployments from the macOS menu bar">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "DeployBar", "item": "https://deploy.bar/"},
+          {"@type": "ListItem", "position": 2, "name": "Vercel", "item": "https://deploy.bar/vercel/"}
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <nav aria-label="Primary">
+        <a class="brand" href="../"><img src="../assets/deploybar-logo-dark.svg" width="20" height="20" alt="">DeployBar</a>
+        <a href="#setup">Setup</a>
+        <a href="#faq">FAQ</a>
+        <a href="#install">Install</a>
+        <a class="wide-link" href="../#providers">All providers</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <nav aria-label="Breadcrumb" class="wordmark"><a href="../">DeployBar</a><span aria-hidden="true">/</span>Vercel</nav>
+          <h1 id="hero-title">Vercel deployments<br>in your menu bar.</h1>
+          <p class="lead">Get a Mac notification when your Vercel deployment succeeds or fails. Filter by production target to keep preview builds out of your alerts.</p>
+          <div class="actions">
+            <a class="button download" href="https://github.com/snapre/DeployBar/releases/download/v0.1.33/DeployBar-0.1.33-macOS.zip"><span aria-hidden="true" class="apple">&#63743;</span>Download for Mac</a>
+            <button type="button" class="button copy" data-copy="command" aria-label="Copy Homebrew command" title="brew install --cask snapre/tap/deploybar">
+              <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect x="8" y="8" width="10" height="10" rx="2" stroke="currentColor" stroke-width="2"></rect><path d="M6 14H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+              <span>Copy Homebrew command</span>
+            </button>
+            <button type="button" class="button share" data-copy="link" aria-label="Copy site link">
+              <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect x="8" y="8" width="10" height="10" rx="2" stroke="currentColor" stroke-width="2"></rect><path d="M6 14H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+              <span>Copy site link</span>
+            </button>
+            <p class="feedback" role="status"></p>
+          </div>
+          <p class="requirements">Free &amp; open source · macOS 13+ · Apple silicon &amp; Intel</p>
+        </div>
+        <div class="demo">
+          <div id="popover">
+            <div class="app-head">
+              <img src="../assets/deploybar-logo-dark.svg" alt="" width="36" height="36">
+              <div><strong>DeployBar</strong><small>Sample Vercel deployments</small></div>
+            </div>
+            <fieldset>
+              <legend>Compare examples</legend>
+              <div class="options">
+                <label><input type="radio" name="example" checked><span>Production</span></label>
+                <label><input type="radio" name="example"><span>Preview</span></label>
+              </div>
+              <div class="scenario">
+                <div class="group-name">Production only</div>
+                <div class="deploy ready">
+                  <img src="../assets/provider-vercel.svg" alt="Vercel" width="24" height="24">
+                  <strong>storefront</strong><b class="badge">Ready</b>
+                  <small>Production · main · 5c8e13a</small>
+                  <small>Release the new checkout</small>
+                </div>
+                <p>Set Target to production to follow releases even when they come from different branches.</p>
+              </div>
+              <div class="scenario">
+                <div class="group-name">A preview branch</div>
+                <div class="deploy building">
+                  <img src="../assets/provider-vercel.svg" alt="Vercel" width="24" height="24">
+                  <strong>storefront</strong><b class="badge">Building</b>
+                  <small>Preview · cart-redesign · 9f42ac1</small>
+                  <small>Update the cart layout</small>
+                </div>
+                <p>Clear Target and set Branch to cart-redesign to follow builds from this branch.</p>
+              </div>
+            </fieldset>
+          </div>
+        </div>
+      </section>
+
+      <div class="shell split info">
+        <section id="setup">
+          <h2>Watch production on Vercel.</h2>
+          <ol>
+            <li>
+              <h3>Set up access</h3>
+              <p>Open <strong>Settings → Providers → Vercel</strong> in DeployBar. Choose <strong>Get Token</strong>. For a team project, enter its Team ID or Team slug and use a token that can access that team.</p>
+            </li>
+            <li>
+              <h3>Choose a project</h3>
+              <p>Click <strong>Paste &amp; Discover</strong> and select your project. If you prefer to enter it manually, copy its Project ID from Vercel into DeployBar.</p>
+            </li>
+            <li>
+              <h3>Set the production filter</h3>
+              <p>Set <strong>Target</strong> to <code>production</code> and click <strong>Connect</strong>. Leave Branch empty to include releases from any branch. To watch only releases from <code>main</code>, set both filters.</p>
+            </li>
+          </ol>
+        </section>
+        <section id="faq">
+          <h2>Vercel FAQ</h2>
+          <details>
+            <summary>Why is my Vercel project missing?</summary>
+            <p>Check which team owns the project. Enter that team’s ID or slug, confirm the token has access, and run discovery again. An empty project filter shows recent deployments within the selected scope.</p>
+          </details>
+          <details>
+            <summary>Can I follow a single preview branch?</summary>
+            <p>Yes. Select the project, clear the production target and enter the exact branch name in Branch, such as <code>cart-redesign</code>.</p>
+          </details>
+          <details>
+            <summary>Where do I see the build error?</summary>
+            <p>Open a failed deployment from the menu bar. When Vercel provides an Inspector URL, DeployBar links to that deployment so you can inspect the build logs in Vercel.</p>
+          </details>
+          <details>
+            <summary>How do I test a notification?</summary>
+            <p>Allow notifications for DeployBar in macOS. The first refresh establishes a baseline. On your next matching deployment, keep your Mac awake and unlocked while DeployBar checks for changes.</p>
+          </details>
+        </section>
+      </div>
+      <section id="install">
+        <div class="shell split">
+          <div>
+            <h2>Get DeployBar for Mac.</h2>
+            <p>Free for macOS 13 and later. Apple silicon and Intel.</p>
+            <a class="button download" href="https://github.com/snapre/DeployBar/releases/download/v0.1.33/DeployBar-0.1.33-macOS.zip"><span aria-hidden="true" class="apple">&#63743;</span>Download for Mac</a>
+            <a class="release" href="https://github.com/snapre/DeployBar/releases/latest">Release notes</a>
+            <p class="hint">Unzip the download and drag DeployBar to Applications.</p>
+          </div>
+          <div class="brew">
+            <h3>Install with Homebrew</h3>
+            <div class="command">
+              <code id="command">brew install --cask snapre/tap/deploybar</code>
+              <button type="button" data-copy="command" aria-label="Copy Homebrew install command">
+                <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect x="8" y="8" width="10" height="10" rx="2" stroke="currentColor" stroke-width="2"></rect><path d="M6 14H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+                <span>Copy</span>
+              </button>
+            </div>
+            <p class="feedback" role="status"></p>
+            <p class="hint">Run the command in Terminal, then open DeployBar.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="shell">
+      <nav class="links" aria-label="Other deployment guides">
+        <a href="../">DeployBar for Mac</a>
+        <a href="../railway/">Railway setup</a>
+        <a href="../cloudflare/">Cloudflare setup</a>
+        <a href="../#providers">All providers</a>
+      </nav>
+      <div class="links">
+        <a href="https://github.com/snapre/DeployBar">GitHub</a>
+        <a href="https://github.com/snapre/DeployBar/blob/main/PRIVACY.md#project-website">Privacy</a>
+      </div>
+      <small>DeployBar connects directly to Vercel. Your tokens stay in macOS Keychain.</small>
+    </footer>
+  </body>
+</html>

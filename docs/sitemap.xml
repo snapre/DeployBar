@@ -2,8 +2,18 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://deploy.bar/</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://deploy.bar/vercel/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://deploy.bar/railway/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://deploy.bar/cloudflare/</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
 </urlset>

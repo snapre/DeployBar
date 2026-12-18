@@ -38,7 +38,11 @@ DeployBar shows provider refresh issues and diagnostics locally. Diagnostic text
 
 ## Project website
 
-The DeployBar website is a static site. It may be hosted through GitHub Pages and may load static provider logo assets from a public CDN. The website is separate from the macOS app and is not required for the app to run.
+The static website at deploy.bar uses GitHub Pages and Cloudflare. It is separate from the macOS app. The app works without visiting the website.
+
+We use Cloudflare's website analytics and count two actions on the website by page: clicks on the Mac download link and successful copies of the Homebrew command. Each action requests a fixed file under `/events/` on deploy.bar. These requests omit cookies and the referring URL. They contain no visitor ID, clipboard contents, provider credentials, or URL parameters. Hosting providers still process ordinary network information such as IP addresses and browser headers to serve requests.
+
+The action counter skips browsers that signal Global Privacy Control or Do Not Track. It cannot tell whether a download finished or the app was installed. The Mac app sends no analytics events.
 
 ## Changes
 

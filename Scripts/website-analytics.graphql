@@ -1,0 +1,36 @@
+# Run with Cloudflare's GraphQL Analytics API and Zone Analytics Read.
+# Pass deploy.bar's zone ID and ISO 8601 UTC times as variables, for example
+# {"zone":"<zone id>","start":"2026-12-19T00:00:00Z","end":"2026-12-26T00:00:00Z"}
+# Use up to 30 days. Dates are UTC. Missing rows mean no observed requests.
+# Group by path. Page requests may include bots. The two event suffixes count
+# download clicks and successful command copies, never unique users or installs.
+# Sampling (sampleInterval > 1), blockers and privacy signals affect the counts.
+query WebsiteActions($zone: string!, $start: Time!, $end: Time!) {
+  viewer {
+    zones(filter: {zoneTag: $zone}) {
+      httpRequestsAdaptiveGroups(
+        limit: 400
+        orderBy: [date_ASC, clientRequestPath_ASC]
+        filter: {
+          datetime_geq: $start
+          datetime_lt: $end
+          clientRequestHTTPHost: "deploy.bar"
+          clientRequestHTTPMethodName: "GET"
+          edgeResponseStatus: 200
+          requestSource: "eyeball"
+          clientRequestPath_in: [
+            "/", "/vercel/", "/railway/", "/cloudflare/",
+            "/events/home-download.txt", "/events/home-homebrew.txt",
+            "/events/vercel-download.txt", "/events/vercel-homebrew.txt",
+            "/events/railway-download.txt", "/events/railway-homebrew.txt",
+            "/events/cloudflare-download.txt", "/events/cloudflare-homebrew.txt"
+          ]
+        }
+      ) {
+        dimensions { date clientRequestPath }
+        count
+        avg { sampleInterval }
+      }
+    }
+  }
+}

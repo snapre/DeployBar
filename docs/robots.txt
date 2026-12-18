@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /events/
 
 Sitemap: https://deploy.bar/sitemap.xml

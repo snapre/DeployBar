@@ -155,30 +155,3 @@ function showTime() {
 showTime();
 compactClock.addEventListener("change", showTime);
 setInterval(showTime, 15000);
-
-for (const button of document.querySelectorAll("[data-copy]")) {
-  const isLink = button.dataset.copy === "link";
-  const text = isLink ? document.querySelector('link[rel="canonical"]').href : document.querySelector("#command").textContent;
-  const feedback = button.closest(".actions, .brew").querySelector(".feedback");
-  let reset;
-  button.addEventListener("click", async () => {
-    clearTimeout(reset);
-    try {
-      await navigator.clipboard.writeText(text);
-      button.dataset.copied = isLink ? "Link copied" : "Copied!";
-      feedback.textContent = isLink ? "Link copied. Open it on your Mac." : "Command copied. Paste it in Terminal.";
-      reset = setTimeout(() => {
-        delete button.dataset.copied;
-        feedback.textContent = "";
-      }, 3000);
-    } catch {
-      delete button.dataset.copied;
-      feedback.textContent = text;
-      const range = document.createRange();
-      range.selectNodeContents(feedback);
-      const selection = window.getSelection();
-      selection.removeAllRanges();
-      selection.addRange(range);
-    }
-  });
-}

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Railway Deployment Alerts for Your Mac | DeployBar</title>
+    <meta name="description" content="Monitor Railway deployments from the macOS menu bar. Pair a service with an environment, spot crashed releases, and set up alerts using the right token.">
+    <meta name="theme-color" content="#175677">
+    <link rel="canonical" href="https://deploy.bar/railway/">
+    <link rel="icon" href="../assets/deploybar-icon.png">
+    <link rel="preload" as="image" href="../assets/macos-desktop-wallpaper.jpg" fetchpriority="high">
+    <link rel="stylesheet" href="../site.css">
+    <link rel="stylesheet" href="../guides.css">
+    <script src="../install.js" defer></script>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="DeployBar">
+    <meta property="og:title" content="Railway Deployment Alerts for Your Mac | DeployBar">
+    <meta property="og:description" content="Monitor Railway deployments from the macOS menu bar. Pair a service with an environment, spot crashed releases, and set up alerts using the right token.">
+    <meta property="og:url" content="https://deploy.bar/railway/">
+    <meta property="og:image" content="https://deploy.bar/assets/deploybar-share.jpg">
+    <meta property="og:image:alt" content="DeployBar monitoring cloud deployments from the macOS menu bar">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "DeployBar", "item": "https://deploy.bar/"},
+          {"@type": "ListItem", "position": 2, "name": "Railway", "item": "https://deploy.bar/railway/"}
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <nav aria-label="Primary">
+        <a class="brand" href="../"><img src="../assets/deploybar-logo-dark.svg" width="20" height="20" alt="">DeployBar</a>
+        <a href="#setup">Setup</a>
+        <a href="#faq">FAQ</a>
+        <a href="#install">Install</a>
+        <a class="wide-link" href="../#providers">All providers</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <nav aria-label="Breadcrumb" class="wordmark"><a href="../">DeployBar</a><span aria-hidden="true">/</span>Railway</nav>
+          <h1 id="hero-title">Railway alerts<br>for your Mac.</h1>
+          <p class="lead">Watch a single Railway service in production or follow several services together. Get a notification when a deploy succeeds, fails, or crashes.</p>
+          <div class="actions">
+            <a class="button download" href="https://github.com/snapre/DeployBar/releases/download/v0.1.33/DeployBar-0.1.33-macOS.zip"><span aria-hidden="true" class="apple">&#63743;</span>Download for Mac</a>
+            <button type="button" class="button copy" data-copy="command" aria-label="Copy Homebrew command" title="brew install --cask snapre/tap/deploybar">
+              <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect x="8" y="8" width="10" height="10" rx="2" stroke="currentColor" stroke-width="2"></rect><path d="M6 14H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+              <span>Copy Homebrew command</span>
+            </button>
+            <button type="button" class="button share" data-copy="link" aria-label="Copy site link">
+              <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect x="8" y="8" width="10" height="10" rx="2" stroke="currentColor" stroke-width="2"></rect><path d="M6 14H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+              <span>Copy site link</span>
+            </button>
+            <p class="feedback" role="status"></p>
+          </div>
+          <p class="requirements">Free &amp; open source · macOS 13+ · Apple silicon &amp; Intel</p>
+        </div>
+        <div class="demo">
+          <div id="popover">
+            <div class="app-head">
+              <img src="../assets/deploybar-logo-dark.svg" alt="" width="36" height="36">
+              <div><strong>DeployBar</strong><small>Sample Railway deployments</small></div>
+            </div>
+            <fieldset>
+              <legend>Compare examples</legend>
+              <div class="options">
+                <label><input type="radio" name="example" checked><span>API</span></label>
+                <label><input type="radio" name="example"><span>Worker</span></label>
+              </div>
+              <div class="scenario">
+                <div class="group-name">Production service</div>
+                <div class="deploy crashed">
+                  <img src="../assets/provider-railway.svg" alt="Railway" width="24" height="24">
+                  <strong>shop · api</strong><b class="badge">Crashed</b>
+                  <small>Production · main · 71da8c4</small>
+                  <small>Update the checkout endpoint</small>
+                </div>
+                <p>The API crashed in production. Check its runtime logs in Railway before retrying.</p>
+              </div>
+              <div class="scenario">
+                <div class="group-name">Staging service</div>
+                <div class="deploy success">
+                  <img src="../assets/provider-railway.svg" alt="Railway" width="24" height="24">
+                  <strong>shop · worker</strong><b class="badge">Success</b>
+                  <small>Staging · main · c36012d</small>
+                  <small>Retry delayed emails</small>
+                </div>
+                <p>The worker deployed to staging. Switch to the API example to check production separately.</p>
+              </div>
+            </fieldset>
+          </div>
+        </div>
+      </section>
+
+      <div class="shell split info">
+        <section id="setup">
+          <h2>Pair a service with an environment.</h2>
+          <ol>
+            <li>
+              <h3>Choose the token type</h3>
+              <p>Open <strong>Settings → Providers → Railway</strong>. Select <strong>Account / Workspace</strong> to discover projects and services, or <strong>Project</strong> for a token tied to one project environment. Click <strong>Get Token</strong>.</p>
+            </li>
+            <li>
+              <h3>Pick the service and environment</h3>
+              <p>Use <strong>Paste &amp; Discover</strong>. For example, choose the <code>shop</code> project, the <code>api</code> service and the <code>production</code> environment. Both a Service ID and an Environment ID are required.</p>
+            </li>
+            <li>
+              <h3>Add another target if needed</h3>
+              <p>Click <strong>Connect</strong>. To follow the staging worker as well, use <strong>Add Target</strong> with a connection that has access to staging. Select the worker and its staging environment.</p>
+            </li>
+          </ol>
+        </section>
+        <section id="faq">
+          <h2>Railway FAQ</h2>
+          <details>
+            <summary>Why is the service list empty with a project token?</summary>
+            <p>A project token can identify the project and environment without listing its services. Enter the Service ID from Railway manually or use an account or workspace token with access to the project.</p>
+          </details>
+          <details>
+            <summary>Can I monitor just production?</summary>
+            <p>Yes. Select the production environment for each service you want to follow. A production API and a staging API are separate monitoring targets, even when they share a branch.</p>
+          </details>
+          <details>
+            <summary>Does a crashed deployment trigger an alert?</summary>
+            <p>Yes. With notifications enabled, a new <code>CRASHED</code> state counts as a failure. Railway can also mark old deployments <code>REMOVED</code> during a rollout. DeployBar keeps those removals silent.</p>
+          </details>
+          <details>
+            <summary>How often does DeployBar check Railway?</summary>
+            <p>The default interval is one minute. When a deployment is queued or active, DeployBar normally checks every ten seconds. Repeated errors slow checks down. Checks pause when the Mac sleeps or locks.</p>
+          </details>
+        </section>
+      </div>
+      <section id="install">
+        <div class="shell split">
+          <div>
+            <h2>Get DeployBar for Mac.</h2>
+            <p>Free for macOS 13 and later. Apple silicon and Intel.</p>
+            <a class="button download" href="https://github.com/snapre/DeployBar/releases/download/v0.1.33/DeployBar-0.1.33-macOS.zip"><span aria-hidden="true" class="apple">&#63743;</span>Download for Mac</a>
+            <a class="release" href="https://github.com/snapre/DeployBar/releases/latest">Release notes</a>
+            <p class="hint">Unzip the download and drag DeployBar to Applications.</p>
+          </div>
+          <div class="brew">
+            <h3>Install with Homebrew</h3>
+            <div class="command">
+              <code id="command">brew install --cask snapre/tap/deploybar</code>
+              <button type="button" data-copy="command" aria-label="Copy Homebrew install command">
+                <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect x="8" y="8" width="10" height="10" rx="2" stroke="currentColor" stroke-width="2"></rect><path d="M6 14H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+                <span>Copy</span>
+              </button>
+            </div>
+            <p class="feedback" role="status"></p>
+            <p class="hint">Run the command in Terminal, then open DeployBar.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="shell">
+      <nav class="links" aria-label="Other deployment guides">
+        <a href="../">DeployBar for Mac</a>
+        <a href="../vercel/">Vercel setup</a>
+        <a href="../cloudflare/">Cloudflare setup</a>
+        <a href="../#providers">All providers</a>
+      </nav>
+      <div class="links">
+        <a href="https://github.com/snapre/DeployBar">GitHub</a>
+        <a href="https://github.com/snapre/DeployBar/blob/main/PRIVACY.md#project-website">Privacy</a>
+      </div>
+      <small>DeployBar connects directly to Railway. Your tokens stay in macOS Keychain.</small>
+    </footer>
+  </body>
+</html>

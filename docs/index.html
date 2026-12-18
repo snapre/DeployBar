@@ -35,7 +35,8 @@
     <link rel="preload" as="image" href="assets/deploybar-logo-dark.svg" type="image/svg+xml">
     <link rel="preload" as="image" href="assets/macos-desktop-wallpaper.jpg" type="image/jpeg" fetchpriority="high">
     <link rel="stylesheet" href="site.css">
-    <script src="site.js" defer></script>
+    <script src="install.js" defer></script>
+    <script src="site.js?v=2" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -299,13 +300,13 @@
               <h3>Connect Vercel</h3>
               <p>Click Get Token to create a Vercel access token, then use Paste &amp; Discover in DeployBar.</p>
               <p>Watch recent deployments across projects or filter by project, environment, or branch. For team projects, enter the team ID or slug.</p>
-              <a href="https://github.com/snapre/DeployBar/blob/main/README.md#vercel">Vercel setup notes</a>
+              <a href="vercel/">Monitor Vercel production deployments →</a>
             </article>
             <article id="provider-railway">
               <h3>Connect Railway</h3>
               <p>Select Account / Workspace and use Paste &amp; Discover with a Railway account or workspace token.</p>
               <p>Choose a service and environment to monitor. If you use a project token, select Project first and enter the service ID if discovery misses it.</p>
-              <a href="https://github.com/snapre/DeployBar/blob/main/README.md#railway">Railway setup notes</a>
+              <a href="railway/">Set up Railway service alerts →</a>
             </article>
             <article id="provider-netlify">
               <h3>Connect Netlify</h3>
@@ -323,13 +324,13 @@
               <h3>Connect Cloudflare Pages</h3>
               <p>Click Create Pages Token and grant Pages Read and Memberships Read. Use Paste &amp; Find Pages to discover accounts and projects.</p>
               <p>Select an account or enter its ID manually. Choose one Pages project or monitor all projects in that account.</p>
-              <a href="https://github.com/snapre/DeployBar/blob/main/README.md#cloudflare-pages">Cloudflare Pages setup notes</a>
+              <a href="cloudflare/#pages">Monitor Cloudflare Pages deployments →</a>
             </article>
             <article id="provider-cloudflare-workers">
               <h3>Connect Cloudflare Workers</h3>
               <p>Click Create Workers Token and grant Workers Scripts Read, Workers CI Read, and Memberships Read. Use Paste &amp; Find Workers.</p>
               <p>Select an account or enter its ID. Choose a Worker or watch them all. DeployBar tracks Workers Builds and falls back to deployment history for direct Wrangler releases.</p>
-              <a href="https://github.com/snapre/DeployBar/blob/main/README.md#cloudflare-workers">Cloudflare Workers setup notes</a>
+              <a href="cloudflare/#workers">Track Workers Builds and Wrangler releases →</a>
             </article>
             <article id="provider-digitalocean">
               <h3>Connect DigitalOcean</h3>
@@ -455,6 +456,11 @@
       </section>
     </main>
     <footer class="shell">
+      <nav class="links" aria-label="Deployment monitoring guides">
+        <a href="vercel/">Vercel deployment monitor</a>
+        <a href="railway/">Railway deployment alerts</a>
+        <a href="cloudflare/">Cloudflare Pages &amp; Workers monitoring</a>
+      </nav>
       <div class="links">
         <a href="https://github.com/snapre/DeployBar">GitHub</a>
         <a href="https://github.com/snapre/DeployBar/blob/main/LICENSE">MIT License</a>
